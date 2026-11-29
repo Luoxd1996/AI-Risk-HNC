@@ -2,9 +2,7 @@
 
 AI-Risk is a fully automated prognostic score for progression-free survival (PFS) computed from the pretreatment
 radiotherapy planning CT. This repository contains the code, the trained model, the training logs and a tutorial that
-reproduces the published external validation in the public MDACC cohort.
-
-> Manuscript under review. Citation will be added on publication.
+reproduces the external validation in the public MDACC cohort.
 
 ## Pipeline
 
@@ -61,7 +59,7 @@ score, GTVp and GTVn volumes (mL), AI-Risk and the risk group.
 ## Tutorial (MDACC, public)
 
 [tutorial/README.md](tutorial/README.md) runs steps 2-6 on the MDACC cohort (TCIA HNSCC collection, 205 patients) and
-reproduces the published results (C-index 0.691; high v low risk HR 2.80).
+reproduces the reported results (C-index 0.691; high v low risk HR 2.80).
 
 ## Training
 
@@ -74,7 +72,7 @@ bash scripts/train.sh 7 0,1,2,3,4,5,6
 ```
 
 The training/validation split of RADCURE (2,600/650, stratified by PFS event, seed 42) is in
-`data/radcure/radcure_split.csv`. The published model is the checkpoint at epoch 100
+`data/radcure/radcure_split.csv`. The released model is the checkpoint at epoch 100
 (`weights/ai_risk_network_epoch100.pth`); its training log is in `logs/training/`.
 
 Network scores of RADCURE were computed as in the validation during training, from one central 48 x 256 x 256 patch

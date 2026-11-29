@@ -1,9 +1,9 @@
-"""Step 4: train the 3D Deep Cox network on the RADCURE training cohort (scripts/train.sh has the published settings).
+"""Step 4: train the 3D Deep Cox network on the RADCURE training cohort (scripts/train.sh has the settings of the released model).
 
 Each epoch: one CT + mask patch per sampled scan (central patch +- jitter, nnU-Net-style augmentation), Cox partial
 log-likelihood on the batch gathered over all GPUs (risks averaged per patient). Validation after every epoch on the
 RADCURE validation cohort (central patch); C-index overall and in the HPV-positive OPC subsets is logged only.
-The published model is the checkpoint of the last epoch (checkpoint_epoch_100.pth); checkpoint_best.pth (highest
+The released model is the checkpoint of the last epoch (checkpoint_epoch_100.pth); checkpoint_best.pth (highest
 validation C-index) is kept for reference and was not used.
 """
 from __future__ import annotations
@@ -267,7 +267,7 @@ def main() -> None:
                     torch.save(light, best_path)
             if is_distributed:
                 dist.barrier()
-        log(f"Best val C-index: {best_ci:.4f} | {best_path.name} (reference only; the published model is the last "
+        log(f"Best val C-index: {best_ci:.4f} | {best_path.name} (reference only; the released model is the last "
             f"epoch)", rank)
     finally:
         cleanup_distributed(is_distributed)

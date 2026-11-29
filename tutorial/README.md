@@ -1,9 +1,9 @@
 # Tutorial: AI-Risk in the MDACC cohort
 
-This walk-through scores the 205 MDACC patients (TCIA HNSCC collection) with the published model and reproduces the
+This walk-through scores the 205 MDACC patients (TCIA HNSCC collection) with the released model and reproduces the
 external validation reported in the paper. Everything used here is public.
 
-Expected results (published): 205 patients, 88 PFS events; 84 high risk; C-index 0.691;
+Expected results: 205 patients, 88 PFS events; 84 high risk; C-index 0.691;
 HR, high v low risk, 2.80 (95% CI, 1.82 to 4.31).
 
 The same steps, with figures and the outputs of a full run, are in the notebook
@@ -70,8 +70,8 @@ Outputs in `outputs/mdacc/`:
 
 and the printed C-index and HR, to compare with the expected results above.
 
-With the processed data of the paper these match the published results exactly (network scores within 4e-4 of the
-published ones; float differences between GPUs). Rerunning the preprocessing reproduces the segmentations of the
+With the processed data of the paper these match the reported results exactly (network scores within 4e-4 of the
+original ones; float differences between GPUs). Rerunning the preprocessing reproduces the segmentations of the
 paper to <= 8 voxels per scan ([../docs/preprocessing.md](../docs/preprocessing.md)).
 
 ## 4. Kaplan-Meier curves
