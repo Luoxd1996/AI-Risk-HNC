@@ -1,0 +1,4622 @@
+==> Train CT+seg | manifest=pfs_cox/manifests/manifest_radcure_all_train.csv | out=pfs_cox/outputs/han_ct_seg_radcure_all_nnunet_ct_balanced
+    GPUs=0,1,2,3,4,5,6 nproc=7 | batch/GPU=12 | accum=1 | amp=0 | augment=nnunet_ct | sample=balanced | crop=geometric | pretrained=none
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Sampling balanced | counts={'other': 1802, 'opc_hpv': 402, 'opc_hpv_low_py': 396} | expected_draw_frac={'opc_hpv_low_py': 0.248, 'opc_hpv': 0.189, 'other': 0.564}
+Val phenotype subsets: HPV+ OPC <=10 PY=115 | HPV+ OPC=208 / 650
+Training on 7 GPU(s) | backbone=nnunet | effective batch=84 | val=geometric_crop | use_seg=True | augment=nnunet_ct | sample=balanced | use_clinical=False | from_scratch=True
+Cox loss on global batch (all_gather) | amp=False
+Epoch 001 training...
+  train [1/31] loss=3.8226
+  train [2/31] loss=3.5861
+  train [3/31] loss=3.9413
+  train [4/31] loss=3.8558
+  train [5/31] loss=3.8971
+  train [6/31] loss=4.1420
+  train [7/31] loss=3.9929
+  train [8/31] loss=3.9432
+  train [9/31] loss=4.0731
+  train [10/31] loss=4.1158
+  train [11/31] loss=3.7837
+  train [12/31] loss=3.8898
+  train [13/31] loss=3.8874
+  train [14/31] loss=4.0130
+  train [15/31] loss=4.0164
+  train [16/31] loss=3.9614
+  train [17/31] loss=3.7068
+  train [18/31] loss=3.6718
+  train [19/31] loss=3.8909
+  train [20/31] loss=3.9060
+  train [21/31] loss=4.0437
+  train [22/31] loss=3.9531
+  train [23/31] loss=3.8477
+  train [24/31] loss=3.9218
+  train [25/31] loss=3.9287
+  train [26/31] loss=3.8852
+  train [27/31] loss=3.9309
+  train [28/31] loss=3.8736
+  train [29/31] loss=3.9532
+  train [30/31] loss=4.0145
+  train [31/31] loss=3.9159
+Epoch 001 train done in 56s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 001 | train 56s | val 24s | loss 3.9150 | val C-index 0.6197 (650 pts, 241 events) | HPV+OPC<=10PY 0.5657 (115/23) | HPV+OPC 0.5625 (208/47)
+Epoch 002 training...
+  train [1/31] loss=3.7137
+  train [2/31] loss=3.7661
+  train [3/31] loss=4.0128
+  train [4/31] loss=3.7843
+  train [5/31] loss=3.8738
+  train [6/31] loss=3.7406
+  train [7/31] loss=3.9991
+  train [8/31] loss=3.9357
+  train [9/31] loss=3.9610
+  train [10/31] loss=4.0223
+  train [11/31] loss=3.8031
+  train [12/31] loss=3.9624
+  train [13/31] loss=3.8259
+  train [14/31] loss=3.8101
+  train [15/31] loss=3.9336
+  train [16/31] loss=3.7667
+  train [17/31] loss=3.9370
+  train [18/31] loss=3.8698
+  train [19/31] loss=3.7597
+  train [20/31] loss=4.0810
+  train [21/31] loss=3.8624
+  train [22/31] loss=3.8819
+  train [23/31] loss=3.7771
+  train [24/31] loss=3.7284
+  train [25/31] loss=3.7725
+  train [26/31] loss=4.0895
+  train [27/31] loss=3.8869
+  train [28/31] loss=3.9249
+  train [29/31] loss=3.8716
+  train [30/31] loss=3.7786
+  train [31/31] loss=3.9444
+Epoch 002 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 002 | train 51s | val 19s | loss 3.8734 | val C-index 0.6388 (650 pts, 241 events) | HPV+OPC<=10PY 0.6040 (115/23) | HPV+OPC 0.5946 (208/47)
+Epoch 003 training...
+  train [1/31] loss=4.0034
+  train [2/31] loss=4.0052
+  train [3/31] loss=3.7781
+  train [4/31] loss=3.7384
+  train [5/31] loss=3.6994
+  train [6/31] loss=3.8418
+  train [7/31] loss=3.9190
+  train [8/31] loss=3.8610
+  train [9/31] loss=3.7374
+  train [10/31] loss=3.9339
+  train [11/31] loss=3.6900
+  train [12/31] loss=3.7586
+  train [13/31] loss=3.9831
+  train [14/31] loss=3.6135
+  train [15/31] loss=3.8667
+  train [16/31] loss=3.6347
+  train [17/31] loss=4.0181
+  train [18/31] loss=3.8522
+  train [19/31] loss=3.7689
+  train [20/31] loss=3.8383
+  train [21/31] loss=3.7830
+  train [22/31] loss=3.7314
+  train [23/31] loss=3.7402
+  train [24/31] loss=4.0309
+  train [25/31] loss=3.9475
+  train [26/31] loss=3.6042
+  train [27/31] loss=3.7682
+  train [28/31] loss=3.8980
+  train [29/31] loss=3.9610
+  train [30/31] loss=3.8425
+  train [31/31] loss=3.8264
+Epoch 003 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 003 | train 51s | val 20s | loss 3.8282 | val C-index 0.6715 (650 pts, 241 events) | HPV+OPC<=10PY 0.6929 (115/23) | HPV+OPC 0.6544 (208/47)
+Epoch 004 training...
+  train [1/31] loss=3.8744
+  train [2/31] loss=3.8323
+  train [3/31] loss=3.7978
+  train [4/31] loss=3.7863
+  train [5/31] loss=3.8701
+  train [6/31] loss=3.7844
+  train [7/31] loss=3.7666
+  train [8/31] loss=3.7691
+  train [9/31] loss=3.8004
+  train [10/31] loss=4.0662
+  train [11/31] loss=3.8479
+  train [12/31] loss=3.8986
+  train [13/31] loss=3.7677
+  train [14/31] loss=3.7739
+  train [15/31] loss=3.8622
+  train [16/31] loss=3.7418
+  train [17/31] loss=3.8390
+  train [18/31] loss=3.5835
+  train [19/31] loss=3.7693
+  train [20/31] loss=3.7332
+  train [21/31] loss=3.7269
+  train [22/31] loss=3.8750
+  train [23/31] loss=3.7771
+  train [24/31] loss=3.6209
+  train [25/31] loss=3.8366
+  train [26/31] loss=3.7076
+  train [27/31] loss=3.8607
+  train [28/31] loss=3.7354
+  train [29/31] loss=3.8751
+  train [30/31] loss=3.8592
+  train [31/31] loss=4.0050
+Epoch 004 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 004 | train 51s | val 20s | loss 3.8079 | val C-index 0.6674 (650 pts, 241 events) | HPV+OPC<=10PY 0.6545 (115/23) | HPV+OPC 0.6653 (208/47)
+Epoch 005 training...
+  train [1/31] loss=3.7485
+  train [2/31] loss=3.8885
+  train [3/31] loss=3.7668
+  train [4/31] loss=3.6468
+  train [5/31] loss=3.8113
+  train [6/31] loss=3.8968
+  train [7/31] loss=3.7585
+  train [8/31] loss=3.8466
+  train [9/31] loss=3.8337
+  train [10/31] loss=3.9410
+  train [11/31] loss=3.7012
+  train [12/31] loss=3.7701
+  train [13/31] loss=3.8363
+  train [14/31] loss=3.9880
+  train [15/31] loss=3.6296
+  train [16/31] loss=3.8566
+  train [17/31] loss=3.8410
+  train [18/31] loss=3.7429
+  train [19/31] loss=3.6613
+  train [20/31] loss=3.6588
+  train [21/31] loss=3.7566
+  train [22/31] loss=3.4942
+  train [23/31] loss=3.6607
+  train [24/31] loss=3.9926
+  train [25/31] loss=3.9716
+  train [26/31] loss=3.7685
+  train [27/31] loss=3.5513
+  train [28/31] loss=3.7526
+  train [29/31] loss=3.7576
+  train [30/31] loss=3.9063
+  train [31/31] loss=3.8131
+Epoch 005 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 005 | train 51s | val 20s | loss 3.7822 | val C-index 0.6555 (650 pts, 241 events) | HPV+OPC<=10PY 0.6949 (115/23) | HPV+OPC 0.6432 (208/47)
+Epoch 006 training...
+  train [1/31] loss=3.7769
+  train [2/31] loss=3.6488
+  train [3/31] loss=3.7628
+  train [4/31] loss=3.7473
+  train [5/31] loss=3.7770
+  train [6/31] loss=4.0462
+  train [7/31] loss=3.8855
+  train [8/31] loss=3.6595
+  train [9/31] loss=3.5930
+  train [10/31] loss=3.7384
+  train [11/31] loss=3.7467
+  train [12/31] loss=3.6663
+  train [13/31] loss=3.7729
+  train [14/31] loss=3.7099
+  train [15/31] loss=3.7939
+  train [16/31] loss=3.7027
+  train [17/31] loss=3.7565
+  train [18/31] loss=3.8544
+  train [19/31] loss=3.8444
+  train [20/31] loss=3.6223
+  train [21/31] loss=3.8588
+  train [22/31] loss=3.7769
+  train [23/31] loss=3.6806
+  train [24/31] loss=3.7791
+  train [25/31] loss=3.6376
+  train [26/31] loss=3.9201
+  train [27/31] loss=3.6441
+  train [28/31] loss=3.8937
+  train [29/31] loss=3.7258
+  train [30/31] loss=3.7978
+  train [31/31] loss=3.6603
+Epoch 006 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 006 | train 51s | val 20s | loss 3.7574 | val C-index 0.6760 (650 pts, 241 events) | HPV+OPC<=10PY 0.6586 (115/23) | HPV+OPC 0.6722 (208/47)
+Epoch 007 training...
+  train [1/31] loss=3.6729
+  train [2/31] loss=3.6875
+  train [3/31] loss=3.7520
+  train [4/31] loss=3.8777
+  train [5/31] loss=3.7447
+  train [6/31] loss=3.7432
+  train [7/31] loss=3.8230
+  train [8/31] loss=3.6495
+  train [9/31] loss=3.6493
+  train [10/31] loss=3.5228
+  train [11/31] loss=3.8159
+  train [12/31] loss=4.0165
+  train [13/31] loss=3.8849
+  train [14/31] loss=3.8868
+  train [15/31] loss=3.8038
+  train [16/31] loss=3.9046
+  train [17/31] loss=3.6856
+  train [18/31] loss=3.8738
+  train [19/31] loss=3.7569
+  train [20/31] loss=3.9627
+  train [21/31] loss=3.6827
+  train [22/31] loss=3.8721
+  train [23/31] loss=3.8666
+  train [24/31] loss=3.7416
+  train [25/31] loss=3.9597
+  train [26/31] loss=3.4988
+  train [27/31] loss=3.8671
+  train [28/31] loss=3.5292
+  train [29/31] loss=3.5781
+  train [30/31] loss=3.7584
+  train [31/31] loss=3.9002
+Epoch 007 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 007 | train 51s | val 20s | loss 3.7732 | val C-index 0.6718 (650 pts, 241 events) | HPV+OPC<=10PY 0.6717 (115/23) | HPV+OPC 0.6610 (208/47)
+Epoch 008 training...
+  train [1/31] loss=3.5980
+  train [2/31] loss=3.9138
+  train [3/31] loss=3.7184
+  train [4/31] loss=3.9365
+  train [5/31] loss=3.6719
+  train [6/31] loss=3.7812
+  train [7/31] loss=3.7222
+  train [8/31] loss=4.0627
+  train [9/31] loss=3.4270
+  train [10/31] loss=3.8041
+  train [11/31] loss=3.8286
+  train [12/31] loss=3.5290
+  train [13/31] loss=3.6805
+  train [14/31] loss=3.5836
+  train [15/31] loss=3.7421
+  train [16/31] loss=3.7502
+  train [17/31] loss=4.1316
+  train [18/31] loss=3.6673
+  train [19/31] loss=3.6550
+  train [20/31] loss=3.8778
+  train [21/31] loss=3.7736
+  train [22/31] loss=3.5487
+  train [23/31] loss=3.5749
+  train [24/31] loss=3.7083
+  train [25/31] loss=3.5639
+  train [26/31] loss=3.7165
+  train [27/31] loss=3.7732
+  train [28/31] loss=3.8546
+  train [29/31] loss=3.8439
+  train [30/31] loss=3.7141
+  train [31/31] loss=3.5556
+Epoch 008 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 008 | train 52s | val 20s | loss 3.7325 | val C-index 0.6954 (650 pts, 241 events) | HPV+OPC<=10PY 0.7207 (115/23) | HPV+OPC 0.6838 (208/47)
+Epoch 009 training...
+  train [1/31] loss=3.7103
+  train [2/31] loss=3.9249
+  train [3/31] loss=3.6880
+  train [4/31] loss=3.8157
+  train [5/31] loss=3.5910
+  train [6/31] loss=3.3886
+  train [7/31] loss=3.7932
+  train [8/31] loss=3.5443
+  train [9/31] loss=3.7895
+  train [10/31] loss=4.0278
+  train [11/31] loss=3.9794
+  train [12/31] loss=3.7830
+  train [13/31] loss=3.6662
+  train [14/31] loss=3.7614
+  train [15/31] loss=3.4770
+  train [16/31] loss=3.5467
+  train [17/31] loss=3.7185
+  train [18/31] loss=3.8689
+  train [19/31] loss=3.7575
+  train [20/31] loss=3.7381
+  train [21/31] loss=3.5946
+  train [22/31] loss=3.6267
+  train [23/31] loss=3.7378
+  train [24/31] loss=3.7395
+  train [25/31] loss=3.7163
+  train [26/31] loss=3.9875
+  train [27/31] loss=3.7406
+  train [28/31] loss=3.5344
+  train [29/31] loss=3.6050
+  train [30/31] loss=3.4228
+  train [31/31] loss=3.6367
+Epoch 009 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 009 | train 50s | val 20s | loss 3.7068 | val C-index 0.6941 (650 pts, 241 events) | HPV+OPC<=10PY 0.6970 (115/23) | HPV+OPC 0.6638 (208/47)
+Epoch 010 training...
+  train [1/31] loss=3.9165
+  train [2/31] loss=3.9318
+  train [3/31] loss=3.7365
+  train [4/31] loss=3.7038
+  train [5/31] loss=3.7078
+  train [6/31] loss=3.4167
+  train [7/31] loss=3.7969
+  train [8/31] loss=3.7126
+  train [9/31] loss=3.8521
+  train [10/31] loss=3.7505
+  train [11/31] loss=3.6803
+  train [12/31] loss=3.9332
+  train [13/31] loss=3.7849
+  train [14/31] loss=3.7570
+  train [15/31] loss=3.4441
+  train [16/31] loss=3.8979
+  train [17/31] loss=3.7914
+  train [18/31] loss=3.6582
+  train [19/31] loss=3.6712
+  train [20/31] loss=3.7343
+  train [21/31] loss=3.7355
+  train [22/31] loss=3.6790
+  train [23/31] loss=3.4208
+  train [24/31] loss=3.7312
+  train [25/31] loss=3.3159
+  train [26/31] loss=3.6774
+  train [27/31] loss=3.8054
+  train [28/31] loss=3.8650
+  train [29/31] loss=3.5768
+  train [30/31] loss=3.5410
+  train [31/31] loss=3.7387
+Epoch 010 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 010 | train 51s | val 20s | loss 3.7085 | val C-index 0.6979 (650 pts, 241 events) | HPV+OPC<=10PY 0.7091 (115/23) | HPV+OPC 0.6656 (208/47)
+  saved periodic checkpoint checkpoint_epoch_010.pth
+Epoch 011 training...
+  train [1/31] loss=3.7759
+  train [2/31] loss=3.7673
+  train [3/31] loss=3.6922
+  train [4/31] loss=3.7416
+  train [5/31] loss=3.6242
+  train [6/31] loss=3.5107
+  train [7/31] loss=3.3993
+  train [8/31] loss=3.6473
+  train [9/31] loss=3.9782
+  train [10/31] loss=3.7671
+  train [11/31] loss=3.5711
+  train [12/31] loss=3.4766
+  train [13/31] loss=3.3899
+  train [14/31] loss=3.8178
+  train [15/31] loss=3.7518
+  train [16/31] loss=3.5313
+  train [17/31] loss=3.6231
+  train [18/31] loss=3.6692
+  train [19/31] loss=4.0317
+  train [20/31] loss=3.8156
+  train [21/31] loss=3.9325
+  train [22/31] loss=3.6045
+  train [23/31] loss=3.9268
+  train [24/31] loss=3.7280
+  train [25/31] loss=3.6552
+  train [26/31] loss=3.4977
+  train [27/31] loss=3.8754
+  train [28/31] loss=3.6964
+  train [29/31] loss=3.6662
+  train [30/31] loss=4.1347
+  train [31/31] loss=3.7625
+Epoch 011 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 011 | train 51s | val 20s | loss 3.7117 | val C-index 0.6891 (650 pts, 241 events) | HPV+OPC<=10PY 0.6409 (115/23) | HPV+OPC 0.6387 (208/47)
+Epoch 012 training...
+  train [1/31] loss=3.9259
+  train [2/31] loss=3.8294
+  train [3/31] loss=3.6320
+  train [4/31] loss=3.5897
+  train [5/31] loss=3.3365
+  train [6/31] loss=3.6560
+  train [7/31] loss=3.7730
+  train [8/31] loss=3.7701
+  train [9/31] loss=3.7188
+  train [10/31] loss=4.0731
+  train [11/31] loss=3.7377
+  train [12/31] loss=3.7731
+  train [13/31] loss=3.5453
+  train [14/31] loss=3.9296
+  train [15/31] loss=3.8656
+  train [16/31] loss=3.6917
+  train [17/31] loss=3.6639
+  train [18/31] loss=3.4462
+  train [19/31] loss=3.5699
+  train [20/31] loss=3.4215
+  train [21/31] loss=3.9840
+  train [22/31] loss=3.7076
+  train [23/31] loss=3.6009
+  train [24/31] loss=3.5503
+  train [25/31] loss=3.6085
+  train [26/31] loss=3.9192
+  train [27/31] loss=3.7430
+  train [28/31] loss=3.7975
+  train [29/31] loss=3.7303
+  train [30/31] loss=3.7472
+  train [31/31] loss=3.6507
+Epoch 012 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 012 | train 51s | val 20s | loss 3.7093 | val C-index 0.6893 (650 pts, 241 events) | HPV+OPC<=10PY 0.6227 (115/23) | HPV+OPC 0.6562 (208/47)
+Epoch 013 training...
+  train [1/31] loss=3.6703
+  train [2/31] loss=3.8839
+  train [3/31] loss=3.5704
+  train [4/31] loss=3.6324
+  train [5/31] loss=4.0156
+  train [6/31] loss=3.6347
+  train [7/31] loss=3.4293
+  train [8/31] loss=3.5386
+  train [9/31] loss=3.7300
+  train [10/31] loss=4.0045
+  train [11/31] loss=3.7577
+  train [12/31] loss=3.8280
+  train [13/31] loss=3.8975
+  train [14/31] loss=3.6040
+  train [15/31] loss=3.5678
+  train [16/31] loss=3.7540
+  train [17/31] loss=3.7788
+  train [18/31] loss=3.7139
+  train [19/31] loss=3.7892
+  train [20/31] loss=3.5680
+  train [21/31] loss=3.8897
+  train [22/31] loss=3.4813
+  train [23/31] loss=3.7611
+  train [24/31] loss=3.6779
+  train [25/31] loss=3.6080
+  train [26/31] loss=3.5593
+  train [27/31] loss=3.5854
+  train [28/31] loss=3.8289
+  train [29/31] loss=3.6439
+  train [30/31] loss=3.6181
+  train [31/31] loss=3.7387
+Epoch 013 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 013 | train 51s | val 20s | loss 3.7020 | val C-index 0.7095 (650 pts, 241 events) | HPV+OPC<=10PY 0.7086 (115/23) | HPV+OPC 0.7098 (208/47)
+Epoch 014 training...
+  train [1/31] loss=3.4145
+  train [2/31] loss=3.6170
+  train [3/31] loss=3.3384
+  train [4/31] loss=3.6354
+  train [5/31] loss=3.6058
+  train [6/31] loss=3.5247
+  train [7/31] loss=3.8830
+  train [8/31] loss=3.6189
+  train [9/31] loss=3.5756
+  train [10/31] loss=3.7805
+  train [11/31] loss=3.8374
+  train [12/31] loss=3.7672
+  train [13/31] loss=3.7140
+  train [14/31] loss=3.9004
+  train [15/31] loss=3.7501
+  train [16/31] loss=3.7568
+  train [17/31] loss=3.7791
+  train [18/31] loss=3.7447
+  train [19/31] loss=3.7644
+  train [20/31] loss=3.9375
+  train [21/31] loss=3.3429
+  train [22/31] loss=3.4093
+  train [23/31] loss=3.4475
+  train [24/31] loss=3.6191
+  train [25/31] loss=3.6620
+  train [26/31] loss=3.5871
+  train [27/31] loss=3.8000
+  train [28/31] loss=3.5526
+  train [29/31] loss=3.6658
+  train [30/31] loss=3.6158
+  train [31/31] loss=3.5103
+Epoch 014 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 014 | train 50s | val 20s | loss 3.6503 | val C-index 0.7125 (650 pts, 241 events) | HPV+OPC<=10PY 0.7465 (115/23) | HPV+OPC 0.6911 (208/47)
+Epoch 015 training...
+  train [1/31] loss=3.4187
+  train [2/31] loss=3.8104
+  train [3/31] loss=3.6871
+  train [4/31] loss=3.9663
+  train [5/31] loss=3.8845
+  train [6/31] loss=3.4593
+  train [7/31] loss=3.5868
+  train [8/31] loss=3.7392
+  train [9/31] loss=3.6989
+  train [10/31] loss=3.5575
+  train [11/31] loss=3.5911
+  train [12/31] loss=3.7984
+  train [13/31] loss=3.5469
+  train [14/31] loss=3.6325
+  train [15/31] loss=3.8518
+  train [16/31] loss=3.7589
+  train [17/31] loss=3.5756
+  train [18/31] loss=3.9106
+  train [19/31] loss=3.6085
+  train [20/31] loss=3.3822
+  train [21/31] loss=3.6477
+  train [22/31] loss=3.6280
+  train [23/31] loss=3.5641
+  train [24/31] loss=3.7677
+  train [25/31] loss=3.8454
+  train [26/31] loss=3.5916
+  train [27/31] loss=3.5472
+  train [28/31] loss=3.6108
+  train [29/31] loss=3.4607
+  train [30/31] loss=3.6688
+  train [31/31] loss=3.7032
+Epoch 015 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 015 | train 50s | val 20s | loss 3.6613 | val C-index 0.7099 (650 pts, 241 events) | HPV+OPC<=10PY 0.6980 (115/23) | HPV+OPC 0.6891 (208/47)
+Epoch 016 training...
+  train [1/31] loss=3.3832
+  train [2/31] loss=3.7821
+  train [3/31] loss=3.6655
+  train [4/31] loss=3.6643
+  train [5/31] loss=3.3895
+  train [6/31] loss=3.8451
+  train [7/31] loss=3.6722
+  train [8/31] loss=3.6426
+  train [9/31] loss=3.6158
+  train [10/31] loss=3.8271
+  train [11/31] loss=3.5464
+  train [12/31] loss=3.7159
+  train [13/31] loss=3.5528
+  train [14/31] loss=3.7112
+  train [15/31] loss=3.6922
+  train [16/31] loss=3.4501
+  train [17/31] loss=3.6988
+  train [18/31] loss=3.6913
+  train [19/31] loss=3.7091
+  train [20/31] loss=3.6577
+  train [21/31] loss=3.7154
+  train [22/31] loss=3.3038
+  train [23/31] loss=3.6744
+  train [24/31] loss=3.6564
+  train [25/31] loss=3.6476
+  train [26/31] loss=3.5241
+  train [27/31] loss=4.0032
+  train [28/31] loss=3.9009
+  train [29/31] loss=3.7611
+  train [30/31] loss=3.9210
+  train [31/31] loss=3.8122
+Epoch 016 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 016 | train 51s | val 20s | loss 3.6720 | val C-index 0.7134 (650 pts, 241 events) | HPV+OPC<=10PY 0.7313 (115/23) | HPV+OPC 0.7095 (208/47)
+Epoch 017 training...
+  train [1/31] loss=3.5963
+  train [2/31] loss=3.7185
+  train [3/31] loss=3.5808
+  train [4/31] loss=3.5907
+  train [5/31] loss=3.5805
+  train [6/31] loss=3.6556
+  train [7/31] loss=3.7938
+  train [8/31] loss=3.7826
+  train [9/31] loss=3.7522
+  train [10/31] loss=3.6355
+  train [11/31] loss=3.4999
+  train [12/31] loss=3.4486
+  train [13/31] loss=3.7175
+  train [14/31] loss=3.7294
+  train [15/31] loss=3.7982
+  train [16/31] loss=3.6169
+  train [17/31] loss=3.4334
+  train [18/31] loss=3.3414
+  train [19/31] loss=3.3927
+  train [20/31] loss=3.8825
+  train [21/31] loss=3.3122
+  train [22/31] loss=3.7762
+  train [23/31] loss=3.8518
+  train [24/31] loss=3.7057
+  train [25/31] loss=3.8485
+  train [26/31] loss=3.7274
+  train [27/31] loss=3.6469
+  train [28/31] loss=3.5641
+  train [29/31] loss=3.7185
+  train [30/31] loss=3.5129
+  train [31/31] loss=3.7396
+Epoch 017 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 017 | train 51s | val 20s | loss 3.6436 | val C-index 0.7156 (650 pts, 241 events) | HPV+OPC<=10PY 0.6646 (115/23) | HPV+OPC 0.6589 (208/47)
+Epoch 018 training...
+  train [1/31] loss=3.4546
+  train [2/31] loss=3.5953
+  train [3/31] loss=3.5378
+  train [4/31] loss=3.5861
+  train [5/31] loss=3.7017
+  train [6/31] loss=3.3894
+  train [7/31] loss=3.4358
+  train [8/31] loss=3.6690
+  train [9/31] loss=3.6638
+  train [10/31] loss=3.6949
+  train [11/31] loss=3.2507
+  train [12/31] loss=3.5888
+  train [13/31] loss=3.8844
+  train [14/31] loss=3.5516
+  train [15/31] loss=3.8066
+  train [16/31] loss=3.7742
+  train [17/31] loss=3.5703
+  train [18/31] loss=3.6090
+  train [19/31] loss=3.6095
+  train [20/31] loss=3.4935
+  train [21/31] loss=3.4442
+  train [22/31] loss=3.8229
+  train [23/31] loss=3.7095
+  train [24/31] loss=3.9753
+  train [25/31] loss=3.5693
+  train [26/31] loss=3.7994
+  train [27/31] loss=3.4558
+  train [28/31] loss=3.6515
+  train [29/31] loss=3.5565
+  train [30/31] loss=3.6122
+  train [31/31] loss=3.7109
+Epoch 018 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 018 | train 50s | val 20s | loss 3.6185 | val C-index 0.7210 (650 pts, 241 events) | HPV+OPC<=10PY 0.7354 (115/23) | HPV+OPC 0.6983 (208/47)
+Epoch 019 training...
+  train [1/31] loss=3.5274
+  train [2/31] loss=3.4989
+  train [3/31] loss=3.6966
+  train [4/31] loss=3.7363
+  train [5/31] loss=3.7071
+  train [6/31] loss=3.7452
+  train [7/31] loss=3.5193
+  train [8/31] loss=3.6876
+  train [9/31] loss=3.6734
+  train [10/31] loss=3.4576
+  train [11/31] loss=3.6747
+  train [12/31] loss=3.6688
+  train [13/31] loss=3.5988
+  train [14/31] loss=3.7239
+  train [15/31] loss=3.4706
+  train [16/31] loss=3.6539
+  train [17/31] loss=3.6690
+  train [18/31] loss=3.3335
+  train [19/31] loss=3.5523
+  train [20/31] loss=3.8087
+  train [21/31] loss=3.7723
+  train [22/31] loss=3.5398
+  train [23/31] loss=3.8125
+  train [24/31] loss=3.7055
+  train [25/31] loss=3.6563
+  train [26/31] loss=3.6303
+  train [27/31] loss=3.5806
+  train [28/31] loss=3.6587
+  train [29/31] loss=3.6763
+  train [30/31] loss=3.6342
+  train [31/31] loss=3.8662
+Epoch 019 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 019 | train 50s | val 20s | loss 3.6431 | val C-index 0.6868 (650 pts, 241 events) | HPV+OPC<=10PY 0.6394 (115/23) | HPV+OPC 0.6346 (208/47)
+Epoch 020 training...
+  train [1/31] loss=3.4446
+  train [2/31] loss=3.5873
+  train [3/31] loss=3.5015
+  train [4/31] loss=3.5553
+  train [5/31] loss=4.0545
+  train [6/31] loss=3.6798
+  train [7/31] loss=3.7048
+  train [8/31] loss=3.5898
+  train [9/31] loss=3.6367
+  train [10/31] loss=3.6864
+  train [11/31] loss=3.5802
+  train [12/31] loss=3.4602
+  train [13/31] loss=3.3348
+  train [14/31] loss=3.5271
+  train [15/31] loss=3.5892
+  train [16/31] loss=3.7025
+  train [17/31] loss=3.3213
+  train [18/31] loss=3.9098
+  train [19/31] loss=3.5408
+  train [20/31] loss=3.6376
+  train [21/31] loss=3.4195
+  train [22/31] loss=3.5563
+  train [23/31] loss=3.7668
+  train [24/31] loss=3.6360
+  train [25/31] loss=3.5107
+  train [26/31] loss=3.6982
+  train [27/31] loss=3.5724
+  train [28/31] loss=3.5181
+  train [29/31] loss=3.7645
+  train [30/31] loss=3.8476
+  train [31/31] loss=3.7368
+Epoch 020 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 020 | train 51s | val 20s | loss 3.6152 | val C-index 0.7089 (650 pts, 241 events) | HPV+OPC<=10PY 0.6889 (115/23) | HPV+OPC 0.6768 (208/47)
+  saved periodic checkpoint checkpoint_epoch_020.pth
+Epoch 021 training...
+  train [1/31] loss=3.8525
+  train [2/31] loss=3.6432
+  train [3/31] loss=3.3872
+  train [4/31] loss=3.6193
+  train [5/31] loss=3.5118
+  train [6/31] loss=3.7116
+  train [7/31] loss=3.5872
+  train [8/31] loss=3.6403
+  train [9/31] loss=3.7422
+  train [10/31] loss=3.6522
+  train [11/31] loss=3.3592
+  train [12/31] loss=3.7632
+  train [13/31] loss=3.1888
+  train [14/31] loss=3.6247
+  train [15/31] loss=3.5692
+  train [16/31] loss=3.6339
+  train [17/31] loss=3.7089
+  train [18/31] loss=3.2801
+  train [19/31] loss=3.4002
+  train [20/31] loss=3.6127
+  train [21/31] loss=3.3816
+  train [22/31] loss=3.6507
+  train [23/31] loss=3.5220
+  train [24/31] loss=3.3413
+  train [25/31] loss=4.0584
+  train [26/31] loss=3.9525
+  train [27/31] loss=3.9871
+  train [28/31] loss=3.8648
+  train [29/31] loss=3.6053
+  train [30/31] loss=3.6079
+  train [31/31] loss=3.6672
+Epoch 021 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 021 | train 51s | val 20s | loss 3.6170 | val C-index 0.6987 (650 pts, 241 events) | HPV+OPC<=10PY 0.6636 (115/23) | HPV+OPC 0.6468 (208/47)
+Epoch 022 training...
+  train [1/31] loss=3.3120
+  train [2/31] loss=3.1175
+  train [3/31] loss=3.9563
+  train [4/31] loss=3.4696
+  train [5/31] loss=3.4599
+  train [6/31] loss=3.5771
+  train [7/31] loss=3.3929
+  train [8/31] loss=3.6434
+  train [9/31] loss=3.6305
+  train [10/31] loss=3.5647
+  train [11/31] loss=3.3878
+  train [12/31] loss=3.7878
+  train [13/31] loss=3.5913
+  train [14/31] loss=3.4143
+  train [15/31] loss=3.5087
+  train [16/31] loss=3.7176
+  train [17/31] loss=3.6241
+  train [18/31] loss=3.5149
+  train [19/31] loss=3.7448
+  train [20/31] loss=3.7164
+  train [21/31] loss=3.2758
+  train [22/31] loss=3.7420
+  train [23/31] loss=3.3907
+  train [24/31] loss=3.6590
+  train [25/31] loss=3.5883
+  train [26/31] loss=3.6260
+  train [27/31] loss=3.7779
+  train [28/31] loss=3.4751
+  train [29/31] loss=3.5115
+  train [30/31] loss=3.4992
+  train [31/31] loss=3.4948
+Epoch 022 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 022 | train 51s | val 20s | loss 3.5539 | val C-index 0.7069 (650 pts, 241 events) | HPV+OPC<=10PY 0.7146 (115/23) | HPV+OPC 0.6745 (208/47)
+Epoch 023 training...
+  train [1/31] loss=3.4928
+  train [2/31] loss=3.7026
+  train [3/31] loss=3.7609
+  train [4/31] loss=3.6912
+  train [5/31] loss=3.6714
+  train [6/31] loss=3.7129
+  train [7/31] loss=3.5647
+  train [8/31] loss=3.7429
+  train [9/31] loss=3.5919
+  train [10/31] loss=3.5465
+  train [11/31] loss=3.7374
+  train [12/31] loss=3.5964
+  train [13/31] loss=3.7596
+  train [14/31] loss=3.6346
+  train [15/31] loss=3.5222
+  train [16/31] loss=3.4668
+  train [17/31] loss=3.7286
+  train [18/31] loss=3.4862
+  train [19/31] loss=3.6469
+  train [20/31] loss=3.5024
+  train [21/31] loss=3.7146
+  train [22/31] loss=3.7679
+  train [23/31] loss=3.5628
+  train [24/31] loss=3.4017
+  train [25/31] loss=3.6904
+  train [26/31] loss=3.6141
+  train [27/31] loss=3.7262
+  train [28/31] loss=3.5190
+  train [29/31] loss=3.6387
+  train [30/31] loss=3.6733
+  train [31/31] loss=3.7250
+Epoch 023 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 023 | train 51s | val 20s | loss 3.6320 | val C-index 0.7069 (650 pts, 241 events) | HPV+OPC<=10PY 0.6813 (115/23) | HPV+OPC 0.6617 (208/47)
+Epoch 024 training...
+  train [1/31] loss=3.5614
+  train [2/31] loss=3.5264
+  train [3/31] loss=3.8439
+  train [4/31] loss=3.6084
+  train [5/31] loss=3.5840
+  train [6/31] loss=3.6353
+  train [7/31] loss=3.4184
+  train [8/31] loss=3.6562
+  train [9/31] loss=3.6129
+  train [10/31] loss=3.5280
+  train [11/31] loss=3.6232
+  train [12/31] loss=3.8541
+  train [13/31] loss=3.8536
+  train [14/31] loss=3.6875
+  train [15/31] loss=3.3916
+  train [16/31] loss=3.6500
+  train [17/31] loss=3.7223
+  train [18/31] loss=3.4229
+  train [19/31] loss=3.3870
+  train [20/31] loss=3.6717
+  train [21/31] loss=3.4115
+  train [22/31] loss=3.9616
+  train [23/31] loss=3.7317
+  train [24/31] loss=3.6989
+  train [25/31] loss=3.4943
+  train [26/31] loss=3.9184
+  train [27/31] loss=3.4830
+  train [28/31] loss=3.8315
+  train [29/31] loss=3.6575
+  train [30/31] loss=3.7125
+  train [31/31] loss=3.7751
+Epoch 024 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 024 | train 52s | val 20s | loss 3.6424 | val C-index 0.7094 (650 pts, 241 events) | HPV+OPC<=10PY 0.7136 (115/23) | HPV+OPC 0.6887 (208/47)
+Epoch 025 training...
+  train [1/31] loss=3.4871
+  train [2/31] loss=3.7785
+  train [3/31] loss=3.6229
+  train [4/31] loss=3.6515
+  train [5/31] loss=3.7543
+  train [6/31] loss=3.4159
+  train [7/31] loss=3.5118
+  train [8/31] loss=3.5459
+  train [9/31] loss=3.8579
+  train [10/31] loss=3.7151
+  train [11/31] loss=3.4972
+  train [12/31] loss=3.6020
+  train [13/31] loss=3.4963
+  train [14/31] loss=3.7129
+  train [15/31] loss=3.6919
+  train [16/31] loss=3.6482
+  train [17/31] loss=3.6867
+  train [18/31] loss=3.5739
+  train [19/31] loss=3.6644
+  train [20/31] loss=3.6642
+  train [21/31] loss=3.8343
+  train [22/31] loss=3.9306
+  train [23/31] loss=3.6299
+  train [24/31] loss=3.4906
+  train [25/31] loss=3.6972
+  train [26/31] loss=3.4885
+  train [27/31] loss=3.8887
+  train [28/31] loss=3.7630
+  train [29/31] loss=3.6264
+  train [30/31] loss=3.7593
+  train [31/31] loss=3.6771
+Epoch 025 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 025 | train 51s | val 20s | loss 3.6569 | val C-index 0.7209 (650 pts, 241 events) | HPV+OPC<=10PY 0.7273 (115/23) | HPV+OPC 0.7052 (208/47)
+Epoch 026 training...
+  train [1/31] loss=3.4352
+  train [2/31] loss=3.6312
+  train [3/31] loss=3.4404
+  train [4/31] loss=3.7300
+  train [5/31] loss=3.6080
+  train [6/31] loss=3.9306
+  train [7/31] loss=3.6280
+  train [8/31] loss=3.5542
+  train [9/31] loss=3.7519
+  train [10/31] loss=3.6987
+  train [11/31] loss=3.8308
+  train [12/31] loss=3.5351
+  train [13/31] loss=3.6530
+  train [14/31] loss=3.4614
+  train [15/31] loss=3.4436
+  train [16/31] loss=3.7620
+  train [17/31] loss=3.8502
+  train [18/31] loss=3.8457
+  train [19/31] loss=3.5739
+  train [20/31] loss=3.5304
+  train [21/31] loss=3.3400
+  train [22/31] loss=3.6621
+  train [23/31] loss=3.5138
+  train [24/31] loss=3.2740
+  train [25/31] loss=3.4934
+  train [26/31] loss=3.2673
+  train [27/31] loss=3.6737
+  train [28/31] loss=3.4135
+  train [29/31] loss=3.4921
+  train [30/31] loss=3.3463
+  train [31/31] loss=3.4321
+Epoch 026 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 026 | train 50s | val 20s | loss 3.5743 | val C-index 0.7201 (650 pts, 241 events) | HPV+OPC<=10PY 0.7571 (115/23) | HPV+OPC 0.7172 (208/47)
+Epoch 027 training...
+  train [1/31] loss=3.4386
+  train [2/31] loss=3.3720
+  train [3/31] loss=3.6522
+  train [4/31] loss=3.7258
+  train [5/31] loss=3.6290
+  train [6/31] loss=3.2633
+  train [7/31] loss=3.3302
+  train [8/31] loss=3.5214
+  train [9/31] loss=3.5407
+  train [10/31] loss=3.8226
+  train [11/31] loss=3.6411
+  train [12/31] loss=3.5822
+  train [13/31] loss=3.5254
+  train [14/31] loss=3.6151
+  train [15/31] loss=3.6607
+  train [16/31] loss=3.5115
+  train [17/31] loss=3.6518
+  train [18/31] loss=3.7507
+  train [19/31] loss=3.4938
+  train [20/31] loss=3.6176
+  train [21/31] loss=3.6587
+  train [22/31] loss=3.3904
+  train [23/31] loss=3.7375
+  train [24/31] loss=3.4900
+  train [25/31] loss=3.3180
+  train [26/31] loss=3.6561
+  train [27/31] loss=3.4801
+  train [28/31] loss=3.3900
+  train [29/31] loss=3.8014
+  train [30/31] loss=3.7275
+  train [31/31] loss=3.5900
+Epoch 027 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 027 | train 51s | val 20s | loss 3.5673 | val C-index 0.7082 (650 pts, 241 events) | HPV+OPC<=10PY 0.7217 (115/23) | HPV+OPC 0.7048 (208/47)
+Epoch 028 training...
+  train [1/31] loss=3.5172
+  train [2/31] loss=3.7017
+  train [3/31] loss=3.7359
+  train [4/31] loss=3.5299
+  train [5/31] loss=3.6528
+  train [6/31] loss=3.3986
+  train [7/31] loss=3.6540
+  train [8/31] loss=3.6981
+  train [9/31] loss=3.4867
+  train [10/31] loss=3.8623
+  train [11/31] loss=3.6561
+  train [12/31] loss=3.5365
+  train [13/31] loss=3.6167
+  train [14/31] loss=3.7414
+  train [15/31] loss=3.8769
+  train [16/31] loss=3.5544
+  train [17/31] loss=3.7428
+  train [18/31] loss=3.7693
+  train [19/31] loss=3.5485
+  train [20/31] loss=3.7269
+  train [21/31] loss=3.8283
+  train [22/31] loss=3.6478
+  train [23/31] loss=3.7592
+  train [24/31] loss=3.6260
+  train [25/31] loss=3.9270
+  train [26/31] loss=3.7259
+  train [27/31] loss=3.5888
+  train [28/31] loss=3.7048
+  train [29/31] loss=3.5905
+  train [30/31] loss=3.7039
+  train [31/31] loss=3.6834
+Epoch 028 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 028 | train 50s | val 20s | loss 3.6707 | val C-index 0.7089 (650 pts, 241 events) | HPV+OPC<=10PY 0.6510 (115/23) | HPV+OPC 0.6587 (208/47)
+Epoch 029 training...
+  train [1/31] loss=3.3999
+  train [2/31] loss=3.8821
+  train [3/31] loss=3.5037
+  train [4/31] loss=3.6883
+  train [5/31] loss=3.3847
+  train [6/31] loss=3.5075
+  train [7/31] loss=3.4029
+  train [8/31] loss=3.5269
+  train [9/31] loss=3.6162
+  train [10/31] loss=3.2839
+  train [11/31] loss=3.5209
+  train [12/31] loss=3.6820
+  train [13/31] loss=3.6175
+  train [14/31] loss=3.5331
+  train [15/31] loss=3.4835
+  train [16/31] loss=3.3809
+  train [17/31] loss=3.5459
+  train [18/31] loss=3.5445
+  train [19/31] loss=3.7093
+  train [20/31] loss=3.7377
+  train [21/31] loss=3.6345
+  train [22/31] loss=3.6777
+  train [23/31] loss=3.7016
+  train [24/31] loss=3.8618
+  train [25/31] loss=3.4943
+  train [26/31] loss=3.5795
+  train [27/31] loss=3.6080
+  train [28/31] loss=3.6922
+  train [29/31] loss=3.9149
+  train [30/31] loss=3.3566
+  train [31/31] loss=3.5647
+Epoch 029 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 029 | train 51s | val 19s | loss 3.5819 | val C-index 0.7228 (650 pts, 241 events) | HPV+OPC<=10PY 0.7010 (115/23) | HPV+OPC 0.6825 (208/47)
+Epoch 030 training...
+  train [1/31] loss=3.8730
+  train [2/31] loss=3.5749
+  train [3/31] loss=3.5801
+  train [4/31] loss=3.6870
+  train [5/31] loss=3.5900
+  train [6/31] loss=3.3649
+  train [7/31] loss=3.4424
+  train [8/31] loss=3.5663
+  train [9/31] loss=3.8192
+  train [10/31] loss=3.5577
+  train [11/31] loss=3.5035
+  train [12/31] loss=3.6746
+  train [13/31] loss=3.6536
+  train [14/31] loss=3.4521
+  train [15/31] loss=3.8777
+  train [16/31] loss=3.4930
+  train [17/31] loss=3.5435
+  train [18/31] loss=3.6816
+  train [19/31] loss=3.5798
+  train [20/31] loss=3.7768
+  train [21/31] loss=3.6578
+  train [22/31] loss=3.5674
+  train [23/31] loss=3.4458
+  train [24/31] loss=3.5160
+  train [25/31] loss=3.5178
+  train [26/31] loss=3.7044
+  train [27/31] loss=3.6054
+  train [28/31] loss=3.7832
+  train [29/31] loss=3.5617
+  train [30/31] loss=3.4682
+  train [31/31] loss=3.5002
+Epoch 030 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 030 | train 51s | val 19s | loss 3.6006 | val C-index 0.7208 (650 pts, 241 events) | HPV+OPC<=10PY 0.7177 (115/23) | HPV+OPC 0.7096 (208/47)
+  saved periodic checkpoint checkpoint_epoch_030.pth
+Epoch 031 training...
+  train [1/31] loss=3.6872
+  train [2/31] loss=3.3804
+  train [3/31] loss=3.5349
+  train [4/31] loss=3.6749
+  train [5/31] loss=3.4436
+  train [6/31] loss=3.6843
+  train [7/31] loss=3.3384
+  train [8/31] loss=4.0175
+  train [9/31] loss=3.4856
+  train [10/31] loss=3.6708
+  train [11/31] loss=3.6750
+  train [12/31] loss=3.8203
+  train [13/31] loss=3.7673
+  train [14/31] loss=3.6035
+  train [15/31] loss=3.6525
+  train [16/31] loss=3.8467
+  train [17/31] loss=3.7668
+  train [18/31] loss=3.7338
+  train [19/31] loss=3.7552
+  train [20/31] loss=3.8020
+  train [21/31] loss=3.5960
+  train [22/31] loss=3.8927
+  train [23/31] loss=3.4888
+  train [24/31] loss=3.7460
+  train [25/31] loss=3.2675
+  train [26/31] loss=3.4622
+  train [27/31] loss=3.7997
+  train [28/31] loss=3.2987
+  train [29/31] loss=3.6914
+  train [30/31] loss=3.7904
+  train [31/31] loss=3.5949
+Epoch 031 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 031 | train 51s | val 19s | loss 3.6442 | val C-index 0.7167 (650 pts, 241 events) | HPV+OPC<=10PY 0.7227 (115/23) | HPV+OPC 0.6950 (208/47)
+Epoch 032 training...
+  train [1/31] loss=3.8066
+  train [2/31] loss=3.4354
+  train [3/31] loss=3.7745
+  train [4/31] loss=3.6581
+  train [5/31] loss=3.4727
+  train [6/31] loss=3.7966
+  train [7/31] loss=3.4838
+  train [8/31] loss=3.6715
+  train [9/31] loss=3.8239
+  train [10/31] loss=3.3350
+  train [11/31] loss=3.8395
+  train [12/31] loss=3.5950
+  train [13/31] loss=3.7699
+  train [14/31] loss=3.7815
+  train [15/31] loss=3.5403
+  train [16/31] loss=3.8946
+  train [17/31] loss=3.5112
+  train [18/31] loss=3.6121
+  train [19/31] loss=3.4415
+  train [20/31] loss=3.4329
+  train [21/31] loss=3.6950
+  train [22/31] loss=3.3668
+  train [23/31] loss=3.5515
+  train [24/31] loss=3.5921
+  train [25/31] loss=3.6708
+  train [26/31] loss=3.1539
+  train [27/31] loss=3.5120
+  train [28/31] loss=3.5548
+  train [29/31] loss=3.5835
+  train [30/31] loss=3.5760
+  train [31/31] loss=3.6395
+Epoch 032 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 032 | train 51s | val 19s | loss 3.5991 | val C-index 0.7200 (650 pts, 241 events) | HPV+OPC<=10PY 0.7136 (115/23) | HPV+OPC 0.6960 (208/47)
+Epoch 033 training...
+  train [1/31] loss=3.3476
+  train [2/31] loss=3.4649
+  train [3/31] loss=3.4199
+  train [4/31] loss=3.6472
+  train [5/31] loss=3.7323
+  train [6/31] loss=3.5280
+  train [7/31] loss=3.5370
+  train [8/31] loss=3.5352
+  train [9/31] loss=3.4526
+  train [10/31] loss=3.5198
+  train [11/31] loss=3.4604
+  train [12/31] loss=3.8375
+  train [13/31] loss=3.6668
+  train [14/31] loss=3.5969
+  train [15/31] loss=3.4182
+  train [16/31] loss=3.5821
+  train [17/31] loss=3.5802
+  train [18/31] loss=3.4902
+  train [19/31] loss=3.7552
+  train [20/31] loss=3.5329
+  train [21/31] loss=3.3513
+  train [22/31] loss=3.7452
+  train [23/31] loss=3.6979
+  train [24/31] loss=3.6504
+  train [25/31] loss=3.8417
+  train [26/31] loss=3.6861
+  train [27/31] loss=3.5201
+  train [28/31] loss=3.4864
+  train [29/31] loss=3.2342
+  train [30/31] loss=3.8045
+  train [31/31] loss=3.2239
+Epoch 033 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 033 | train 50s | val 19s | loss 3.5596 | val C-index 0.7246 (650 pts, 241 events) | HPV+OPC<=10PY 0.7192 (115/23) | HPV+OPC 0.7068 (208/47)
+Epoch 034 training...
+  train [1/31] loss=3.5349
+  train [2/31] loss=3.5946
+  train [3/31] loss=3.4213
+  train [4/31] loss=3.2604
+  train [5/31] loss=3.3006
+  train [6/31] loss=3.4404
+  train [7/31] loss=3.3407
+  train [8/31] loss=3.7664
+  train [9/31] loss=3.7160
+  train [10/31] loss=3.3897
+  train [11/31] loss=3.4554
+  train [12/31] loss=3.6703
+  train [13/31] loss=3.5995
+  train [14/31] loss=3.3183
+  train [15/31] loss=3.5403
+  train [16/31] loss=3.4925
+  train [17/31] loss=3.6048
+  train [18/31] loss=3.2285
+  train [19/31] loss=3.6955
+  train [20/31] loss=3.8950
+  train [21/31] loss=3.7976
+  train [22/31] loss=3.5243
+  train [23/31] loss=3.8235
+  train [24/31] loss=3.3448
+  train [25/31] loss=3.6422
+  train [26/31] loss=3.4278
+  train [27/31] loss=3.6630
+  train [28/31] loss=3.6417
+  train [29/31] loss=3.5613
+  train [30/31] loss=3.6584
+  train [31/31] loss=3.4927
+Epoch 034 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 034 | train 51s | val 19s | loss 3.5433 | val C-index 0.7075 (650 pts, 241 events) | HPV+OPC<=10PY 0.6798 (115/23) | HPV+OPC 0.6840 (208/47)
+Epoch 035 training...
+  train [1/31] loss=3.6020
+  train [2/31] loss=3.6776
+  train [3/31] loss=3.6679
+  train [4/31] loss=3.5484
+  train [5/31] loss=3.5855
+  train [6/31] loss=3.3302
+  train [7/31] loss=3.3417
+  train [8/31] loss=3.7249
+  train [9/31] loss=3.4518
+  train [10/31] loss=3.7270
+  train [11/31] loss=3.5155
+  train [12/31] loss=3.6767
+  train [13/31] loss=3.6089
+  train [14/31] loss=3.7652
+  train [15/31] loss=3.4495
+  train [16/31] loss=3.5481
+  train [17/31] loss=3.5628
+  train [18/31] loss=3.6591
+  train [19/31] loss=3.7751
+  train [20/31] loss=3.4999
+  train [21/31] loss=3.5886
+  train [22/31] loss=3.4863
+  train [23/31] loss=3.7049
+  train [24/31] loss=3.5999
+  train [25/31] loss=3.3106
+  train [26/31] loss=3.5787
+  train [27/31] loss=3.6045
+  train [28/31] loss=3.5352
+  train [29/31] loss=3.6312
+  train [30/31] loss=3.2250
+  train [31/31] loss=3.5710
+Epoch 035 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 035 | train 50s | val 19s | loss 3.5662 | val C-index 0.7197 (650 pts, 241 events) | HPV+OPC<=10PY 0.7111 (115/23) | HPV+OPC 0.6897 (208/47)
+Epoch 036 training...
+  train [1/31] loss=3.7155
+  train [2/31] loss=3.7196
+  train [3/31] loss=3.4841
+  train [4/31] loss=3.6218
+  train [5/31] loss=3.5759
+  train [6/31] loss=3.6470
+  train [7/31] loss=3.6977
+  train [8/31] loss=3.5584
+  train [9/31] loss=3.6216
+  train [10/31] loss=3.4413
+  train [11/31] loss=3.4359
+  train [12/31] loss=3.9289
+  train [13/31] loss=3.5708
+  train [14/31] loss=3.3586
+  train [15/31] loss=3.4522
+  train [16/31] loss=3.4550
+  train [17/31] loss=3.4949
+  train [18/31] loss=3.1563
+  train [19/31] loss=3.5961
+  train [20/31] loss=3.4612
+  train [21/31] loss=3.6363
+  train [22/31] loss=3.6380
+  train [23/31] loss=3.6284
+  train [24/31] loss=3.4099
+  train [25/31] loss=3.9123
+  train [26/31] loss=3.5590
+  train [27/31] loss=3.4108
+  train [28/31] loss=3.6093
+  train [29/31] loss=3.6635
+  train [30/31] loss=3.6477
+  train [31/31] loss=3.6360
+Epoch 036 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 036 | train 51s | val 19s | loss 3.5724 | val C-index 0.7112 (650 pts, 241 events) | HPV+OPC<=10PY 0.6955 (115/23) | HPV+OPC 0.6774 (208/47)
+Epoch 037 training...
+  train [1/31] loss=3.6019
+  train [2/31] loss=3.6519
+  train [3/31] loss=3.5698
+  train [4/31] loss=3.5759
+  train [5/31] loss=3.4332
+  train [6/31] loss=3.5420
+  train [7/31] loss=3.3896
+  train [8/31] loss=3.3003
+  train [9/31] loss=3.7233
+  train [10/31] loss=3.3864
+  train [11/31] loss=3.8100
+  train [12/31] loss=3.7528
+  train [13/31] loss=3.3943
+  train [14/31] loss=3.6358
+  train [15/31] loss=3.6119
+  train [16/31] loss=3.7816
+  train [17/31] loss=3.3884
+  train [18/31] loss=3.0871
+  train [19/31] loss=3.7108
+  train [20/31] loss=3.3620
+  train [21/31] loss=3.7465
+  train [22/31] loss=3.5073
+  train [23/31] loss=3.4495
+  train [24/31] loss=3.6108
+  train [25/31] loss=3.3425
+  train [26/31] loss=3.5490
+  train [27/31] loss=3.3823
+  train [28/31] loss=3.6875
+  train [29/31] loss=3.5041
+  train [30/31] loss=3.4954
+  train [31/31] loss=3.3017
+Epoch 037 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 037 | train 51s | val 19s | loss 3.5253 | val C-index 0.7267 (650 pts, 241 events) | HPV+OPC<=10PY 0.7192 (115/23) | HPV+OPC 0.7002 (208/47)
+Epoch 038 training...
+  train [1/31] loss=3.3755
+  train [2/31] loss=3.4333
+  train [3/31] loss=3.4106
+  train [4/31] loss=3.1856
+  train [5/31] loss=3.6341
+  train [6/31] loss=3.6865
+  train [7/31] loss=3.5599
+  train [8/31] loss=3.5969
+  train [9/31] loss=3.2090
+  train [10/31] loss=3.3428
+  train [11/31] loss=3.5667
+  train [12/31] loss=3.5588
+  train [13/31] loss=3.3181
+  train [14/31] loss=3.3968
+  train [15/31] loss=3.4727
+  train [16/31] loss=3.6549
+  train [17/31] loss=3.7389
+  train [18/31] loss=3.6096
+  train [19/31] loss=3.9307
+  train [20/31] loss=3.5549
+  train [21/31] loss=3.8096
+  train [22/31] loss=3.6537
+  train [23/31] loss=3.5027
+  train [24/31] loss=3.5843
+  train [25/31] loss=3.6285
+  train [26/31] loss=3.4594
+  train [27/31] loss=3.6403
+  train [28/31] loss=3.4907
+  train [29/31] loss=3.7333
+  train [30/31] loss=3.6000
+  train [31/31] loss=3.6390
+Epoch 038 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 038 | train 50s | val 19s | loss 3.5477 | val C-index 0.7132 (650 pts, 241 events) | HPV+OPC<=10PY 0.6566 (115/23) | HPV+OPC 0.6554 (208/47)
+Epoch 039 training...
+  train [1/31] loss=3.5254
+  train [2/31] loss=3.4566
+  train [3/31] loss=3.5460
+  train [4/31] loss=3.4414
+  train [5/31] loss=3.7093
+  train [6/31] loss=3.2635
+  train [7/31] loss=3.4125
+  train [8/31] loss=3.5323
+  train [9/31] loss=3.7021
+  train [10/31] loss=3.0593
+  train [11/31] loss=3.5022
+  train [12/31] loss=3.6245
+  train [13/31] loss=3.5351
+  train [14/31] loss=3.5584
+  train [15/31] loss=3.4669
+  train [16/31] loss=3.8692
+  train [17/31] loss=3.4198
+  train [18/31] loss=3.5094
+  train [19/31] loss=3.6734
+  train [20/31] loss=3.6067
+  train [21/31] loss=3.7066
+  train [22/31] loss=3.2634
+  train [23/31] loss=3.7816
+  train [24/31] loss=3.2798
+  train [25/31] loss=3.6983
+  train [26/31] loss=3.4109
+  train [27/31] loss=3.6116
+  train [28/31] loss=3.5971
+  train [29/31] loss=3.6887
+  train [30/31] loss=3.7766
+  train [31/31] loss=3.0511
+Epoch 039 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 039 | train 51s | val 20s | loss 3.5252 | val C-index 0.7151 (650 pts, 241 events) | HPV+OPC<=10PY 0.6909 (115/23) | HPV+OPC 0.6848 (208/47)
+Epoch 040 training...
+  train [1/31] loss=3.8834
+  train [2/31] loss=3.5552
+  train [3/31] loss=3.6843
+  train [4/31] loss=3.3502
+  train [5/31] loss=3.3838
+  train [6/31] loss=3.3769
+  train [7/31] loss=3.6421
+  train [8/31] loss=3.4641
+  train [9/31] loss=3.7123
+  train [10/31] loss=3.5868
+  train [11/31] loss=3.2641
+  train [12/31] loss=3.7500
+  train [13/31] loss=3.6202
+  train [14/31] loss=3.5017
+  train [15/31] loss=3.4968
+  train [16/31] loss=3.8511
+  train [17/31] loss=3.4760
+  train [18/31] loss=3.4722
+  train [19/31] loss=3.7526
+  train [20/31] loss=3.6831
+  train [21/31] loss=3.4552
+  train [22/31] loss=3.7402
+  train [23/31] loss=3.6601
+  train [24/31] loss=3.5336
+  train [25/31] loss=3.9126
+  train [26/31] loss=3.3443
+  train [27/31] loss=3.3050
+  train [28/31] loss=3.4296
+  train [29/31] loss=3.6018
+  train [30/31] loss=3.7498
+  train [31/31] loss=3.4435
+Epoch 040 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 040 | train 50s | val 19s | loss 3.5704 | val C-index 0.7238 (650 pts, 241 events) | HPV+OPC<=10PY 0.7146 (115/23) | HPV+OPC 0.7116 (208/47)
+  saved periodic checkpoint checkpoint_epoch_040.pth
+Epoch 041 training...
+  train [1/31] loss=3.5804
+  train [2/31] loss=3.2674
+  train [3/31] loss=3.6521
+  train [4/31] loss=3.3704
+  train [5/31] loss=3.4836
+  train [6/31] loss=3.6598
+  train [7/31] loss=3.7125
+  train [8/31] loss=3.6197
+  train [9/31] loss=3.6715
+  train [10/31] loss=3.8837
+  train [11/31] loss=3.3124
+  train [12/31] loss=3.7068
+  train [13/31] loss=3.5117
+  train [14/31] loss=3.6873
+  train [15/31] loss=3.5211
+  train [16/31] loss=3.5853
+  train [17/31] loss=3.3960
+  train [18/31] loss=3.6532
+  train [19/31] loss=3.4150
+  train [20/31] loss=3.5343
+  train [21/31] loss=3.3599
+  train [22/31] loss=3.7104
+  train [23/31] loss=3.6489
+  train [24/31] loss=3.6804
+  train [25/31] loss=3.6351
+  train [26/31] loss=3.5448
+  train [27/31] loss=3.4999
+  train [28/31] loss=3.3900
+  train [29/31] loss=3.5366
+  train [30/31] loss=3.4324
+  train [31/31] loss=3.9348
+Epoch 041 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 041 | train 50s | val 19s | loss 3.5677 | val C-index 0.7102 (650 pts, 241 events) | HPV+OPC<=10PY 0.6874 (115/23) | HPV+OPC 0.6926 (208/47)
+Epoch 042 training...
+  train [1/31] loss=3.7451
+  train [2/31] loss=3.9175
+  train [3/31] loss=3.5307
+  train [4/31] loss=3.8218
+  train [5/31] loss=3.6310
+  train [6/31] loss=3.7419
+  train [7/31] loss=3.4851
+  train [8/31] loss=3.5177
+  train [9/31] loss=3.4956
+  train [10/31] loss=3.7421
+  train [11/31] loss=3.4092
+  train [12/31] loss=3.8072
+  train [13/31] loss=3.7042
+  train [14/31] loss=3.6605
+  train [15/31] loss=3.5788
+  train [16/31] loss=3.5898
+  train [17/31] loss=3.4200
+  train [18/31] loss=3.5083
+  train [19/31] loss=3.5861
+  train [20/31] loss=3.5623
+  train [21/31] loss=3.4711
+  train [22/31] loss=3.6985
+  train [23/31] loss=3.0262
+  train [24/31] loss=3.4100
+  train [25/31] loss=3.1490
+  train [26/31] loss=3.4067
+  train [27/31] loss=3.2958
+  train [28/31] loss=3.5576
+  train [29/31] loss=3.8252
+  train [30/31] loss=3.7076
+  train [31/31] loss=3.5562
+Epoch 042 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 042 | train 50s | val 19s | loss 3.5664 | val C-index 0.7225 (650 pts, 241 events) | HPV+OPC<=10PY 0.7015 (115/23) | HPV+OPC 0.7096 (208/47)
+Epoch 043 training...
+  train [1/31] loss=3.6460
+  train [2/31] loss=3.6729
+  train [3/31] loss=3.4694
+  train [4/31] loss=3.6663
+  train [5/31] loss=3.3306
+  train [6/31] loss=3.6824
+  train [7/31] loss=3.7837
+  train [8/31] loss=3.8382
+  train [9/31] loss=3.6300
+  train [10/31] loss=3.8429
+  train [11/31] loss=3.6124
+  train [12/31] loss=3.5733
+  train [13/31] loss=3.5520
+  train [14/31] loss=3.7059
+  train [15/31] loss=3.7295
+  train [16/31] loss=3.7337
+  train [17/31] loss=3.6335
+  train [18/31] loss=3.7797
+  train [19/31] loss=3.4609
+  train [20/31] loss=3.4812
+  train [21/31] loss=3.6117
+  train [22/31] loss=3.7658
+  train [23/31] loss=3.4620
+  train [24/31] loss=3.4909
+  train [25/31] loss=3.8577
+  train [26/31] loss=3.5561
+  train [27/31] loss=3.9514
+  train [28/31] loss=3.6023
+  train [29/31] loss=3.6728
+  train [30/31] loss=3.3154
+  train [31/31] loss=3.5494
+Epoch 043 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 043 | train 52s | val 19s | loss 3.6342 | val C-index 0.7217 (650 pts, 241 events) | HPV+OPC<=10PY 0.7152 (115/23) | HPV+OPC 0.7105 (208/47)
+Epoch 044 training...
+  train [1/31] loss=3.7756
+  train [2/31] loss=3.1418
+  train [3/31] loss=3.4426
+  train [4/31] loss=3.6424
+  train [5/31] loss=3.6497
+  train [6/31] loss=3.4749
+  train [7/31] loss=3.5507
+  train [8/31] loss=3.5052
+  train [9/31] loss=3.4434
+  train [10/31] loss=3.6476
+  train [11/31] loss=3.6699
+  train [12/31] loss=3.7452
+  train [13/31] loss=3.4692
+  train [14/31] loss=3.7559
+  train [15/31] loss=3.4764
+  train [16/31] loss=3.5185
+  train [17/31] loss=3.4615
+  train [18/31] loss=3.2893
+  train [19/31] loss=3.5453
+  train [20/31] loss=3.5183
+  train [21/31] loss=3.4732
+  train [22/31] loss=3.4232
+  train [23/31] loss=3.2259
+  train [24/31] loss=3.3790
+  train [25/31] loss=3.4583
+  train [26/31] loss=3.6362
+  train [27/31] loss=3.4550
+  train [28/31] loss=3.2821
+  train [29/31] loss=3.4623
+  train [30/31] loss=3.4848
+  train [31/31] loss=3.8115
+Epoch 044 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 044 | train 51s | val 19s | loss 3.5102 | val C-index 0.7167 (650 pts, 241 events) | HPV+OPC<=10PY 0.7192 (115/23) | HPV+OPC 0.7181 (208/47)
+Epoch 045 training...
+  train [1/31] loss=3.8255
+  train [2/31] loss=3.6297
+  train [3/31] loss=3.5850
+  train [4/31] loss=3.5953
+  train [5/31] loss=3.5032
+  train [6/31] loss=3.7151
+  train [7/31] loss=3.3412
+  train [8/31] loss=3.5704
+  train [9/31] loss=3.5430
+  train [10/31] loss=3.5573
+  train [11/31] loss=3.6234
+  train [12/31] loss=3.5187
+  train [13/31] loss=3.6867
+  train [14/31] loss=3.5168
+  train [15/31] loss=3.2448
+  train [16/31] loss=3.5029
+  train [17/31] loss=3.5477
+  train [18/31] loss=3.7496
+  train [19/31] loss=3.6223
+  train [20/31] loss=3.6349
+  train [21/31] loss=3.4832
+  train [22/31] loss=3.4291
+  train [23/31] loss=3.5940
+  train [24/31] loss=3.6192
+  train [25/31] loss=3.6796
+  train [26/31] loss=3.6354
+  train [27/31] loss=3.3397
+  train [28/31] loss=3.6778
+  train [29/31] loss=3.3826
+  train [30/31] loss=3.5046
+  train [31/31] loss=3.3872
+Epoch 045 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 045 | train 51s | val 19s | loss 3.5563 | val C-index 0.7181 (650 pts, 241 events) | HPV+OPC<=10PY 0.6980 (115/23) | HPV+OPC 0.6904 (208/47)
+Epoch 046 training...
+  train [1/31] loss=3.6256
+  train [2/31] loss=3.7227
+  train [3/31] loss=3.5956
+  train [4/31] loss=3.3551
+  train [5/31] loss=3.8621
+  train [6/31] loss=3.5002
+  train [7/31] loss=3.5297
+  train [8/31] loss=3.3519
+  train [9/31] loss=3.6325
+  train [10/31] loss=3.5693
+  train [11/31] loss=3.5937
+  train [12/31] loss=3.5769
+  train [13/31] loss=3.5634
+  train [14/31] loss=3.5634
+  train [15/31] loss=3.1090
+  train [16/31] loss=3.6280
+  train [17/31] loss=3.2095
+  train [18/31] loss=3.3820
+  train [19/31] loss=3.4764
+  train [20/31] loss=3.6890
+  train [21/31] loss=3.7381
+  train [22/31] loss=3.4165
+  train [23/31] loss=3.4705
+  train [24/31] loss=3.4053
+  train [25/31] loss=3.7568
+  train [26/31] loss=3.7914
+  train [27/31] loss=3.3649
+  train [28/31] loss=3.6374
+  train [29/31] loss=3.3833
+  train [30/31] loss=3.5889
+  train [31/31] loss=3.5649
+Epoch 046 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 046 | train 51s | val 19s | loss 3.5372 | val C-index 0.7056 (650 pts, 241 events) | HPV+OPC<=10PY 0.7045 (115/23) | HPV+OPC 0.7005 (208/47)
+Epoch 047 training...
+  train [1/31] loss=3.3587
+  train [2/31] loss=3.2654
+  train [3/31] loss=3.3618
+  train [4/31] loss=3.5698
+  train [5/31] loss=3.1837
+  train [6/31] loss=3.4099
+  train [7/31] loss=3.8980
+  train [8/31] loss=3.2609
+  train [9/31] loss=3.1098
+  train [10/31] loss=3.5702
+  train [11/31] loss=3.3486
+  train [12/31] loss=3.7994
+  train [13/31] loss=3.4918
+  train [14/31] loss=3.6140
+  train [15/31] loss=3.2902
+  train [16/31] loss=3.8774
+  train [17/31] loss=3.3306
+  train [18/31] loss=3.7883
+  train [19/31] loss=3.7887
+  train [20/31] loss=3.1777
+  train [21/31] loss=3.2715
+  train [22/31] loss=3.2827
+  train [23/31] loss=3.6694
+  train [24/31] loss=3.0922
+  train [25/31] loss=3.3580
+  train [26/31] loss=3.4703
+  train [27/31] loss=3.4513
+  train [28/31] loss=3.3841
+  train [29/31] loss=3.2994
+  train [30/31] loss=3.5454
+  train [31/31] loss=3.4025
+Epoch 047 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 047 | train 51s | val 19s | loss 3.4426 | val C-index 0.7112 (650 pts, 241 events) | HPV+OPC<=10PY 0.6702 (115/23) | HPV+OPC 0.6722 (208/47)
+Epoch 048 training...
+  train [1/31] loss=3.4574
+  train [2/31] loss=3.6403
+  train [3/31] loss=3.3910
+  train [4/31] loss=3.6645
+  train [5/31] loss=3.0204
+  train [6/31] loss=3.4560
+  train [7/31] loss=3.6160
+  train [8/31] loss=3.5477
+  train [9/31] loss=3.5192
+  train [10/31] loss=3.5389
+  train [11/31] loss=3.6239
+  train [12/31] loss=3.6242
+  train [13/31] loss=3.6818
+  train [14/31] loss=3.5025
+  train [15/31] loss=3.5826
+  train [16/31] loss=3.4057
+  train [17/31] loss=3.1435
+  train [18/31] loss=3.4424
+  train [19/31] loss=3.6203
+  train [20/31] loss=4.1063
+  train [21/31] loss=3.5023
+  train [22/31] loss=3.8694
+  train [23/31] loss=3.6805
+  train [24/31] loss=3.2964
+  train [25/31] loss=3.5195
+  train [26/31] loss=3.7177
+  train [27/31] loss=3.5618
+  train [28/31] loss=3.6419
+  train [29/31] loss=3.3230
+  train [30/31] loss=3.4263
+  train [31/31] loss=3.6578
+Epoch 048 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 048 | train 51s | val 19s | loss 3.5413 | val C-index 0.7216 (650 pts, 241 events) | HPV+OPC<=10PY 0.7318 (115/23) | HPV+OPC 0.7237 (208/47)
+Epoch 049 training...
+  train [1/31] loss=3.5178
+  train [2/31] loss=3.7789
+  train [3/31] loss=3.3659
+  train [4/31] loss=3.5322
+  train [5/31] loss=3.6611
+  train [6/31] loss=3.8082
+  train [7/31] loss=3.7418
+  train [8/31] loss=3.6426
+  train [9/31] loss=3.8652
+  train [10/31] loss=3.3693
+  train [11/31] loss=3.4212
+  train [12/31] loss=3.5679
+  train [13/31] loss=3.7970
+  train [14/31] loss=3.5099
+  train [15/31] loss=3.3196
+  train [16/31] loss=3.5798
+  train [17/31] loss=3.3754
+  train [18/31] loss=3.4400
+  train [19/31] loss=3.5485
+  train [20/31] loss=3.4719
+  train [21/31] loss=3.6367
+  train [22/31] loss=3.4419
+  train [23/31] loss=3.5610
+  train [24/31] loss=3.4295
+  train [25/31] loss=3.6113
+  train [26/31] loss=3.6832
+  train [27/31] loss=3.3933
+  train [28/31] loss=3.4630
+  train [29/31] loss=3.7322
+  train [30/31] loss=3.4793
+  train [31/31] loss=3.5337
+Epoch 049 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 049 | train 51s | val 19s | loss 3.5574 | val C-index 0.7132 (650 pts, 241 events) | HPV+OPC<=10PY 0.6929 (115/23) | HPV+OPC 0.6903 (208/47)
+Epoch 050 training...
+  train [1/31] loss=3.3230
+  train [2/31] loss=3.7348
+  train [3/31] loss=3.5876
+  train [4/31] loss=3.7438
+  train [5/31] loss=3.6619
+  train [6/31] loss=3.4608
+  train [7/31] loss=3.3628
+  train [8/31] loss=3.4720
+  train [9/31] loss=3.3302
+  train [10/31] loss=3.7382
+  train [11/31] loss=3.3130
+  train [12/31] loss=3.6432
+  train [13/31] loss=3.7397
+  train [14/31] loss=3.8271
+  train [15/31] loss=3.3984
+  train [16/31] loss=3.4587
+  train [17/31] loss=4.0597
+  train [18/31] loss=3.5364
+  train [19/31] loss=3.5238
+  train [20/31] loss=3.4671
+  train [21/31] loss=3.4994
+  train [22/31] loss=3.4505
+  train [23/31] loss=3.5485
+  train [24/31] loss=3.6152
+  train [25/31] loss=3.4896
+  train [26/31] loss=3.4306
+  train [27/31] loss=3.4384
+  train [28/31] loss=3.2959
+  train [29/31] loss=3.6689
+  train [30/31] loss=3.2955
+  train [31/31] loss=3.7882
+Epoch 050 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 050 | train 51s | val 19s | loss 3.5453 | val C-index 0.7120 (650 pts, 241 events) | HPV+OPC<=10PY 0.7106 (115/23) | HPV+OPC 0.6985 (208/47)
+  saved periodic checkpoint checkpoint_epoch_050.pth
+Epoch 051 training...
+  train [1/31] loss=3.6686
+  train [2/31] loss=3.9504
+  train [3/31] loss=3.4921
+  train [4/31] loss=3.1815
+  train [5/31] loss=3.4788
+  train [6/31] loss=3.4983
+  train [7/31] loss=3.7123
+  train [8/31] loss=3.1057
+  train [9/31] loss=3.4867
+  train [10/31] loss=3.7045
+  train [11/31] loss=3.5593
+  train [12/31] loss=3.4214
+  train [13/31] loss=3.6157
+  train [14/31] loss=3.6330
+  train [15/31] loss=3.3263
+  train [16/31] loss=3.5976
+  train [17/31] loss=3.6091
+  train [18/31] loss=3.6742
+  train [19/31] loss=3.3634
+  train [20/31] loss=3.9245
+  train [21/31] loss=3.5287
+  train [22/31] loss=3.8310
+  train [23/31] loss=3.6499
+  train [24/31] loss=3.7233
+  train [25/31] loss=3.6840
+  train [26/31] loss=3.6069
+  train [27/31] loss=3.7198
+  train [28/31] loss=3.5361
+  train [29/31] loss=3.6332
+  train [30/31] loss=3.5478
+  train [31/31] loss=3.3383
+Epoch 051 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 051 | train 51s | val 19s | loss 3.5743 | val C-index 0.7278 (650 pts, 241 events) | HPV+OPC<=10PY 0.7192 (115/23) | HPV+OPC 0.7095 (208/47)
+Epoch 052 training...
+  train [1/31] loss=3.4330
+  train [2/31] loss=3.7214
+  train [3/31] loss=3.6700
+  train [4/31] loss=3.4934
+  train [5/31] loss=3.5906
+  train [6/31] loss=3.4768
+  train [7/31] loss=3.4436
+  train [8/31] loss=3.4084
+  train [9/31] loss=3.6251
+  train [10/31] loss=3.6786
+  train [11/31] loss=3.2533
+  train [12/31] loss=3.4522
+  train [13/31] loss=3.4251
+  train [14/31] loss=3.6443
+  train [15/31] loss=3.5416
+  train [16/31] loss=3.8817
+  train [17/31] loss=3.7909
+  train [18/31] loss=3.2546
+  train [19/31] loss=3.4285
+  train [20/31] loss=3.4997
+  train [21/31] loss=3.6226
+  train [22/31] loss=3.2514
+  train [23/31] loss=3.6416
+  train [24/31] loss=3.6057
+  train [25/31] loss=3.3376
+  train [26/31] loss=3.2566
+  train [27/31] loss=3.7440
+  train [28/31] loss=3.4114
+  train [29/31] loss=3.2420
+  train [30/31] loss=3.5252
+  train [31/31] loss=3.5284
+Epoch 052 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 052 | train 51s | val 19s | loss 3.5122 | val C-index 0.7271 (650 pts, 241 events) | HPV+OPC<=10PY 0.6944 (115/23) | HPV+OPC 0.7003 (208/47)
+Epoch 053 training...
+  train [1/31] loss=3.5036
+  train [2/31] loss=3.5764
+  train [3/31] loss=3.5203
+  train [4/31] loss=3.5734
+  train [5/31] loss=3.3076
+  train [6/31] loss=3.4522
+  train [7/31] loss=3.5412
+  train [8/31] loss=3.3903
+  train [9/31] loss=3.5926
+  train [10/31] loss=3.8231
+  train [11/31] loss=3.5256
+  train [12/31] loss=3.3939
+  train [13/31] loss=3.5469
+  train [14/31] loss=3.5987
+  train [15/31] loss=3.5844
+  train [16/31] loss=3.3996
+  train [17/31] loss=3.4792
+  train [18/31] loss=3.5950
+  train [19/31] loss=3.1557
+  train [20/31] loss=3.3145
+  train [21/31] loss=3.3566
+  train [22/31] loss=3.6589
+  train [23/31] loss=3.5646
+  train [24/31] loss=3.8067
+  train [25/31] loss=3.5011
+  train [26/31] loss=3.6257
+  train [27/31] loss=3.5957
+  train [28/31] loss=3.4721
+  train [29/31] loss=3.6855
+  train [30/31] loss=3.4049
+  train [31/31] loss=3.8192
+Epoch 053 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 053 | train 52s | val 19s | loss 3.5279 | val C-index 0.7209 (650 pts, 241 events) | HPV+OPC<=10PY 0.6884 (115/23) | HPV+OPC 0.6714 (208/47)
+Epoch 054 training...
+  train [1/31] loss=3.4321
+  train [2/31] loss=3.6618
+  train [3/31] loss=3.5260
+  train [4/31] loss=3.4252
+  train [5/31] loss=3.1418
+  train [6/31] loss=3.5232
+  train [7/31] loss=3.7840
+  train [8/31] loss=3.4919
+  train [9/31] loss=3.2771
+  train [10/31] loss=3.6668
+  train [11/31] loss=3.2837
+  train [12/31] loss=3.2448
+  train [13/31] loss=3.7252
+  train [14/31] loss=3.5109
+  train [15/31] loss=3.5323
+  train [16/31] loss=3.2484
+  train [17/31] loss=3.4034
+  train [18/31] loss=3.3806
+  train [19/31] loss=4.0606
+  train [20/31] loss=3.5083
+  train [21/31] loss=3.6486
+  train [22/31] loss=3.8167
+  train [23/31] loss=3.7233
+  train [24/31] loss=3.6448
+  train [25/31] loss=3.7384
+  train [26/31] loss=3.4749
+  train [27/31] loss=3.7482
+  train [28/31] loss=3.8790
+  train [29/31] loss=3.4116
+  train [30/31] loss=3.5191
+  train [31/31] loss=3.5316
+Epoch 054 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 054 | train 51s | val 19s | loss 3.5472 | val C-index 0.7233 (650 pts, 241 events) | HPV+OPC<=10PY 0.7051 (115/23) | HPV+OPC 0.6969 (208/47)
+Epoch 055 training...
+  train [1/31] loss=3.1874
+  train [2/31] loss=3.2302
+  train [3/31] loss=3.4554
+  train [4/31] loss=3.4877
+  train [5/31] loss=3.4299
+  train [6/31] loss=3.2411
+  train [7/31] loss=3.5346
+  train [8/31] loss=3.6417
+  train [9/31] loss=3.7335
+  train [10/31] loss=3.6049
+  train [11/31] loss=3.4526
+  train [12/31] loss=3.5328
+  train [13/31] loss=3.7101
+  train [14/31] loss=3.4453
+  train [15/31] loss=3.8372
+  train [16/31] loss=3.4731
+  train [17/31] loss=3.4081
+  train [18/31] loss=3.6006
+  train [19/31] loss=3.5477
+  train [20/31] loss=3.2464
+  train [21/31] loss=3.6422
+  train [22/31] loss=3.5235
+  train [23/31] loss=3.4160
+  train [24/31] loss=3.4789
+  train [25/31] loss=3.3073
+  train [26/31] loss=3.2941
+  train [27/31] loss=3.4044
+  train [28/31] loss=3.6714
+  train [29/31] loss=3.8573
+  train [30/31] loss=3.7503
+  train [31/31] loss=3.2786
+Epoch 055 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 055 | train 51s | val 19s | loss 3.4976 | val C-index 0.7280 (650 pts, 241 events) | HPV+OPC<=10PY 0.7141 (115/23) | HPV+OPC 0.7099 (208/47)
+Epoch 056 training...
+  train [1/31] loss=3.7730
+  train [2/31] loss=3.3607
+  train [3/31] loss=3.4639
+  train [4/31] loss=3.8929
+  train [5/31] loss=3.6576
+  train [6/31] loss=3.6418
+  train [7/31] loss=3.2580
+  train [8/31] loss=3.6666
+  train [9/31] loss=3.5594
+  train [10/31] loss=3.6393
+  train [11/31] loss=3.5320
+  train [12/31] loss=3.3077
+  train [13/31] loss=3.4436
+  train [14/31] loss=3.5300
+  train [15/31] loss=3.5849
+  train [16/31] loss=3.4700
+  train [17/31] loss=3.8172
+  train [18/31] loss=3.6455
+  train [19/31] loss=3.8503
+  train [20/31] loss=3.4311
+  train [21/31] loss=3.3183
+  train [22/31] loss=3.6413
+  train [23/31] loss=3.4030
+  train [24/31] loss=3.3665
+  train [25/31] loss=3.4777
+  train [26/31] loss=3.5646
+  train [27/31] loss=3.3080
+  train [28/31] loss=3.2743
+  train [29/31] loss=3.3864
+  train [30/31] loss=3.6438
+  train [31/31] loss=3.5403
+Epoch 056 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 056 | train 50s | val 19s | loss 3.5306 | val C-index 0.7304 (650 pts, 241 events) | HPV+OPC<=10PY 0.7242 (115/23) | HPV+OPC 0.6985 (208/47)
+Epoch 057 training...
+  train [1/31] loss=3.4776
+  train [2/31] loss=3.3722
+  train [3/31] loss=3.3451
+  train [4/31] loss=3.2931
+  train [5/31] loss=3.6061
+  train [6/31] loss=3.4056
+  train [7/31] loss=3.2000
+  train [8/31] loss=3.3196
+  train [9/31] loss=3.3154
+  train [10/31] loss=3.4512
+  train [11/31] loss=3.7011
+  train [12/31] loss=3.3817
+  train [13/31] loss=3.6131
+  train [14/31] loss=3.2133
+  train [15/31] loss=3.3685
+  train [16/31] loss=3.4542
+  train [17/31] loss=3.5048
+  train [18/31] loss=3.7628
+  train [19/31] loss=3.5673
+  train [20/31] loss=3.6253
+  train [21/31] loss=3.5475
+  train [22/31] loss=3.6395
+  train [23/31] loss=3.3311
+  train [24/31] loss=3.7612
+  train [25/31] loss=3.4492
+  train [26/31] loss=3.4806
+  train [27/31] loss=3.1955
+  train [28/31] loss=3.4753
+  train [29/31] loss=3.0618
+  train [30/31] loss=3.4924
+  train [31/31] loss=3.1337
+Epoch 057 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 057 | train 51s | val 20s | loss 3.4370 | val C-index 0.7285 (650 pts, 241 events) | HPV+OPC<=10PY 0.7005 (115/23) | HPV+OPC 0.6946 (208/47)
+Epoch 058 training...
+  train [1/31] loss=3.5025
+  train [2/31] loss=3.3673
+  train [3/31] loss=3.3885
+  train [4/31] loss=3.4034
+  train [5/31] loss=3.6260
+  train [6/31] loss=3.6186
+  train [7/31] loss=3.7353
+  train [8/31] loss=3.3192
+  train [9/31] loss=3.1343
+  train [10/31] loss=3.4782
+  train [11/31] loss=3.6979
+  train [12/31] loss=3.5198
+  train [13/31] loss=3.4924
+  train [14/31] loss=3.3169
+  train [15/31] loss=3.6053
+  train [16/31] loss=3.7724
+  train [17/31] loss=3.6447
+  train [18/31] loss=3.5992
+  train [19/31] loss=3.6177
+  train [20/31] loss=3.4949
+  train [21/31] loss=3.6157
+  train [22/31] loss=3.5093
+  train [23/31] loss=3.1451
+  train [24/31] loss=3.3830
+  train [25/31] loss=3.2976
+  train [26/31] loss=3.3630
+  train [27/31] loss=3.7805
+  train [28/31] loss=3.4356
+  train [29/31] loss=3.6533
+  train [30/31] loss=3.5193
+  train [31/31] loss=3.4408
+Epoch 058 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 058 | train 51s | val 19s | loss 3.4993 | val C-index 0.7220 (650 pts, 241 events) | HPV+OPC<=10PY 0.6909 (115/23) | HPV+OPC 0.6802 (208/47)
+Epoch 059 training...
+  train [1/31] loss=3.3257
+  train [2/31] loss=3.6545
+  train [3/31] loss=3.2449
+  train [4/31] loss=3.0547
+  train [5/31] loss=3.6140
+  train [6/31] loss=3.3804
+  train [7/31] loss=3.8277
+  train [8/31] loss=3.0961
+  train [9/31] loss=3.6117
+  train [10/31] loss=3.4830
+  train [11/31] loss=3.3342
+  train [12/31] loss=3.5762
+  train [13/31] loss=3.2407
+  train [14/31] loss=3.5288
+  train [15/31] loss=3.7521
+  train [16/31] loss=3.4025
+  train [17/31] loss=3.4620
+  train [18/31] loss=3.3068
+  train [19/31] loss=3.8429
+  train [20/31] loss=3.4661
+  train [21/31] loss=3.5476
+  train [22/31] loss=3.3743
+  train [23/31] loss=3.5006
+  train [24/31] loss=3.4911
+  train [25/31] loss=3.6778
+  train [26/31] loss=3.3750
+  train [27/31] loss=3.3711
+  train [28/31] loss=3.4458
+  train [29/31] loss=3.7304
+  train [30/31] loss=3.5926
+  train [31/31] loss=3.6760
+Epoch 059 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 059 | train 52s | val 19s | loss 3.4835 | val C-index 0.7214 (650 pts, 241 events) | HPV+OPC<=10PY 0.7258 (115/23) | HPV+OPC 0.7115 (208/47)
+Epoch 060 training...
+  train [1/31] loss=3.3106
+  train [2/31] loss=3.5656
+  train [3/31] loss=3.4415
+  train [4/31] loss=3.3666
+  train [5/31] loss=3.8380
+  train [6/31] loss=3.2925
+  train [7/31] loss=3.5821
+  train [8/31] loss=3.6384
+  train [9/31] loss=3.4656
+  train [10/31] loss=3.6997
+  train [11/31] loss=3.4481
+  train [12/31] loss=3.4614
+  train [13/31] loss=3.4566
+  train [14/31] loss=3.1822
+  train [15/31] loss=3.3686
+  train [16/31] loss=3.2483
+  train [17/31] loss=3.1424
+  train [18/31] loss=3.4076
+  train [19/31] loss=3.6483
+  train [20/31] loss=3.5929
+  train [21/31] loss=3.3400
+  train [22/31] loss=3.3354
+  train [23/31] loss=3.5127
+  train [24/31] loss=3.4131
+  train [25/31] loss=3.3650
+  train [26/31] loss=3.4480
+  train [27/31] loss=3.6313
+  train [28/31] loss=3.5922
+  train [29/31] loss=3.6740
+  train [30/31] loss=3.2103
+  train [31/31] loss=3.4604
+Epoch 060 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 060 | train 50s | val 19s | loss 3.4561 | val C-index 0.7102 (650 pts, 241 events) | HPV+OPC<=10PY 0.6702 (115/23) | HPV+OPC 0.6706 (208/47)
+  saved periodic checkpoint checkpoint_epoch_060.pth
+Epoch 061 training...
+  train [1/31] loss=3.1341
+  train [2/31] loss=3.3994
+  train [3/31] loss=3.3715
+  train [4/31] loss=3.4377
+  train [5/31] loss=3.7389
+  train [6/31] loss=3.6128
+  train [7/31] loss=3.3860
+  train [8/31] loss=3.3099
+  train [9/31] loss=3.3536
+  train [10/31] loss=3.8179
+  train [11/31] loss=3.5811
+  train [12/31] loss=3.4603
+  train [13/31] loss=3.4812
+  train [14/31] loss=3.5607
+  train [15/31] loss=3.5389
+  train [16/31] loss=3.3913
+  train [17/31] loss=3.3416
+  train [18/31] loss=3.8655
+  train [19/31] loss=3.3682
+  train [20/31] loss=3.8929
+  train [21/31] loss=3.4900
+  train [22/31] loss=3.5482
+  train [23/31] loss=3.5005
+  train [24/31] loss=3.4144
+  train [25/31] loss=3.4588
+  train [26/31] loss=3.2048
+  train [27/31] loss=3.5598
+  train [28/31] loss=3.5320
+  train [29/31] loss=3.3024
+  train [30/31] loss=3.6166
+  train [31/31] loss=3.4860
+Epoch 061 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 061 | train 51s | val 19s | loss 3.4889 | val C-index 0.7205 (650 pts, 241 events) | HPV+OPC<=10PY 0.7187 (115/23) | HPV+OPC 0.7124 (208/47)
+Epoch 062 training...
+  train [1/31] loss=3.5970
+  train [2/31] loss=3.3656
+  train [3/31] loss=3.4173
+  train [4/31] loss=3.2007
+  train [5/31] loss=3.2901
+  train [6/31] loss=3.3385
+  train [7/31] loss=3.4410
+  train [8/31] loss=3.3105
+  train [9/31] loss=3.5167
+  train [10/31] loss=3.4334
+  train [11/31] loss=3.8277
+  train [12/31] loss=3.5404
+  train [13/31] loss=3.3712
+  train [14/31] loss=3.4982
+  train [15/31] loss=3.5581
+  train [16/31] loss=3.6477
+  train [17/31] loss=3.4770
+  train [18/31] loss=3.2588
+  train [19/31] loss=3.2950
+  train [20/31] loss=3.2933
+  train [21/31] loss=3.3585
+  train [22/31] loss=3.1169
+  train [23/31] loss=3.3124
+  train [24/31] loss=3.2001
+  train [25/31] loss=3.7265
+  train [26/31] loss=3.5181
+  train [27/31] loss=3.2888
+  train [28/31] loss=3.6455
+  train [29/31] loss=3.5121
+  train [30/31] loss=3.2904
+  train [31/31] loss=3.4801
+Epoch 062 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 062 | train 51s | val 19s | loss 3.4235 | val C-index 0.7141 (650 pts, 241 events) | HPV+OPC<=10PY 0.6828 (115/23) | HPV+OPC 0.6914 (208/47)
+Epoch 063 training...
+  train [1/31] loss=3.5581
+  train [2/31] loss=3.3861
+  train [3/31] loss=3.5498
+  train [4/31] loss=3.6273
+  train [5/31] loss=3.5983
+  train [6/31] loss=3.8006
+  train [7/31] loss=3.4040
+  train [8/31] loss=3.2712
+  train [9/31] loss=3.0439
+  train [10/31] loss=3.3475
+  train [11/31] loss=3.4602
+  train [12/31] loss=3.4937
+  train [13/31] loss=3.8450
+  train [14/31] loss=3.8086
+  train [15/31] loss=3.6926
+  train [16/31] loss=3.7392
+  train [17/31] loss=3.5237
+  train [18/31] loss=3.4795
+  train [19/31] loss=3.3118
+  train [20/31] loss=3.1630
+  train [21/31] loss=3.5939
+  train [22/31] loss=3.5401
+  train [23/31] loss=3.5035
+  train [24/31] loss=3.4389
+  train [25/31] loss=3.9226
+  train [26/31] loss=3.4303
+  train [27/31] loss=3.4440
+  train [28/31] loss=3.6696
+  train [29/31] loss=3.5437
+  train [30/31] loss=3.1432
+  train [31/31] loss=3.2922
+Epoch 063 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 063 | train 51s | val 19s | loss 3.5041 | val C-index 0.7188 (650 pts, 241 events) | HPV+OPC<=10PY 0.6955 (115/23) | HPV+OPC 0.6919 (208/47)
+Epoch 064 training...
+  train [1/31] loss=3.6273
+  train [2/31] loss=3.6571
+  train [3/31] loss=3.5227
+  train [4/31] loss=3.2899
+  train [5/31] loss=3.4743
+  train [6/31] loss=3.8605
+  train [7/31] loss=3.4755
+  train [8/31] loss=3.5344
+  train [9/31] loss=3.5407
+  train [10/31] loss=3.3502
+  train [11/31] loss=3.5879
+  train [12/31] loss=3.3751
+  train [13/31] loss=3.4564
+  train [14/31] loss=3.4343
+  train [15/31] loss=3.4505
+  train [16/31] loss=3.5596
+  train [17/31] loss=3.6504
+  train [18/31] loss=3.4814
+  train [19/31] loss=3.4811
+  train [20/31] loss=3.5580
+  train [21/31] loss=3.6655
+  train [22/31] loss=3.6009
+  train [23/31] loss=3.4162
+  train [24/31] loss=3.5990
+  train [25/31] loss=3.5048
+  train [26/31] loss=3.6575
+  train [27/31] loss=3.3449
+  train [28/31] loss=3.6387
+  train [29/31] loss=3.3974
+  train [30/31] loss=3.6114
+  train [31/31] loss=3.1838
+Epoch 064 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 064 | train 51s | val 19s | loss 3.5157 | val C-index 0.7192 (650 pts, 241 events) | HPV+OPC<=10PY 0.6823 (115/23) | HPV+OPC 0.6775 (208/47)
+Epoch 065 training...
+  train [1/31] loss=3.5104
+  train [2/31] loss=3.5700
+  train [3/31] loss=3.2995
+  train [4/31] loss=3.4437
+  train [5/31] loss=3.4434
+  train [6/31] loss=3.5135
+  train [7/31] loss=3.7991
+  train [8/31] loss=3.5153
+  train [9/31] loss=3.4718
+  train [10/31] loss=3.3554
+  train [11/31] loss=3.6587
+  train [12/31] loss=3.4083
+  train [13/31] loss=3.2962
+  train [14/31] loss=3.2403
+  train [15/31] loss=3.5409
+  train [16/31] loss=3.4653
+  train [17/31] loss=3.4766
+  train [18/31] loss=3.5443
+  train [19/31] loss=3.3254
+  train [20/31] loss=3.5101
+  train [21/31] loss=3.1716
+  train [22/31] loss=3.3133
+  train [23/31] loss=3.4119
+  train [24/31] loss=3.6643
+  train [25/31] loss=3.5797
+  train [26/31] loss=3.6737
+  train [27/31] loss=3.3955
+  train [28/31] loss=3.3789
+  train [29/31] loss=3.3479
+  train [30/31] loss=3.5950
+  train [31/31] loss=3.5946
+Epoch 065 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 065 | train 50s | val 19s | loss 3.4682 | val C-index 0.7105 (650 pts, 241 events) | HPV+OPC<=10PY 0.6990 (115/23) | HPV+OPC 0.7073 (208/47)
+Epoch 066 training...
+  train [1/31] loss=3.3937
+  train [2/31] loss=3.6857
+  train [3/31] loss=3.4220
+  train [4/31] loss=3.1734
+  train [5/31] loss=3.4128
+  train [6/31] loss=3.7412
+  train [7/31] loss=3.6814
+  train [8/31] loss=3.5536
+  train [9/31] loss=3.3843
+  train [10/31] loss=3.7336
+  train [11/31] loss=3.2353
+  train [12/31] loss=3.5626
+  train [13/31] loss=3.4235
+  train [14/31] loss=3.3524
+  train [15/31] loss=3.5549
+  train [16/31] loss=3.4353
+  train [17/31] loss=3.3449
+  train [18/31] loss=3.4288
+  train [19/31] loss=3.3567
+  train [20/31] loss=3.8157
+  train [21/31] loss=3.1005
+  train [22/31] loss=3.4092
+  train [23/31] loss=3.5965
+  train [24/31] loss=3.5269
+  train [25/31] loss=3.3760
+  train [26/31] loss=3.7965
+  train [27/31] loss=3.6578
+  train [28/31] loss=3.7325
+  train [29/31] loss=3.2088
+  train [30/31] loss=3.7478
+  train [31/31] loss=3.2830
+Epoch 066 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 066 | train 51s | val 19s | loss 3.4880 | val C-index 0.7176 (650 pts, 241 events) | HPV+OPC<=10PY 0.7005 (115/23) | HPV+OPC 0.6956 (208/47)
+Epoch 067 training...
+  train [1/31] loss=3.5243
+  train [2/31] loss=3.5536
+  train [3/31] loss=3.1908
+  train [4/31] loss=3.6910
+  train [5/31] loss=3.6742
+  train [6/31] loss=3.4267
+  train [7/31] loss=3.6173
+  train [8/31] loss=3.6125
+  train [9/31] loss=3.2930
+  train [10/31] loss=3.3139
+  train [11/31] loss=3.5484
+  train [12/31] loss=3.3025
+  train [13/31] loss=3.5638
+  train [14/31] loss=3.3506
+  train [15/31] loss=3.4713
+  train [16/31] loss=3.4236
+  train [17/31] loss=3.8498
+  train [18/31] loss=3.2596
+  train [19/31] loss=3.6332
+  train [20/31] loss=3.4520
+  train [21/31] loss=3.4892
+  train [22/31] loss=3.4554
+  train [23/31] loss=3.3336
+  train [24/31] loss=3.7292
+  train [25/31] loss=3.5812
+  train [26/31] loss=3.3868
+  train [27/31] loss=3.5398
+  train [28/31] loss=3.5884
+  train [29/31] loss=3.4811
+  train [30/31] loss=3.8557
+  train [31/31] loss=3.3857
+Epoch 067 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 067 | train 51s | val 19s | loss 3.5025 | val C-index 0.7195 (650 pts, 241 events) | HPV+OPC<=10PY 0.6783 (115/23) | HPV+OPC 0.6768 (208/47)
+Epoch 068 training...
+  train [1/31] loss=3.5136
+  train [2/31] loss=3.4457
+  train [3/31] loss=3.4997
+  train [4/31] loss=3.2325
+  train [5/31] loss=3.6580
+  train [6/31] loss=3.4548
+  train [7/31] loss=3.2492
+  train [8/31] loss=3.4458
+  train [9/31] loss=3.5075
+  train [10/31] loss=3.6947
+  train [11/31] loss=3.4619
+  train [12/31] loss=3.2718
+  train [13/31] loss=3.3028
+  train [14/31] loss=3.7331
+  train [15/31] loss=3.6642
+  train [16/31] loss=3.4412
+  train [17/31] loss=3.4439
+  train [18/31] loss=3.5264
+  train [19/31] loss=3.1052
+  train [20/31] loss=3.3475
+  train [21/31] loss=3.4618
+  train [22/31] loss=3.6098
+  train [23/31] loss=3.6525
+  train [24/31] loss=3.2172
+  train [25/31] loss=3.4431
+  train [26/31] loss=3.4627
+  train [27/31] loss=3.4711
+  train [28/31] loss=3.2960
+  train [29/31] loss=3.6669
+  train [30/31] loss=3.6941
+  train [31/31] loss=3.4297
+Epoch 068 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 068 | train 50s | val 20s | loss 3.4647 | val C-index 0.7217 (650 pts, 241 events) | HPV+OPC<=10PY 0.7061 (115/23) | HPV+OPC 0.7159 (208/47)
+Epoch 069 training...
+  train [1/31] loss=3.6422
+  train [2/31] loss=3.4533
+  train [3/31] loss=3.7977
+  train [4/31] loss=3.6122
+  train [5/31] loss=3.6178
+  train [6/31] loss=3.6249
+  train [7/31] loss=3.2093
+  train [8/31] loss=3.4121
+  train [9/31] loss=3.4169
+  train [10/31] loss=3.2892
+  train [11/31] loss=3.5654
+  train [12/31] loss=3.4862
+  train [13/31] loss=3.1894
+  train [14/31] loss=3.2918
+  train [15/31] loss=3.6699
+  train [16/31] loss=3.7212
+  train [17/31] loss=3.3701
+  train [18/31] loss=3.5448
+  train [19/31] loss=3.5432
+  train [20/31] loss=3.4429
+  train [21/31] loss=3.6188
+  train [22/31] loss=3.2535
+  train [23/31] loss=3.3161
+  train [24/31] loss=3.5291
+  train [25/31] loss=3.6758
+  train [26/31] loss=3.5432
+  train [27/31] loss=3.3811
+  train [28/31] loss=3.4770
+  train [29/31] loss=3.6954
+  train [30/31] loss=3.2484
+  train [31/31] loss=3.4174
+Epoch 069 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 069 | train 52s | val 20s | loss 3.4857 | val C-index 0.7148 (650 pts, 241 events) | HPV+OPC<=10PY 0.6884 (115/23) | HPV+OPC 0.6854 (208/47)
+Epoch 070 training...
+  train [1/31] loss=3.3399
+  train [2/31] loss=3.8687
+  train [3/31] loss=3.3443
+  train [4/31] loss=3.3777
+  train [5/31] loss=3.6733
+  train [6/31] loss=3.3722
+  train [7/31] loss=3.4853
+  train [8/31] loss=3.3624
+  train [9/31] loss=3.6123
+  train [10/31] loss=3.7065
+  train [11/31] loss=3.4517
+  train [12/31] loss=3.7760
+  train [13/31] loss=3.5250
+  train [14/31] loss=3.5980
+  train [15/31] loss=3.5370
+  train [16/31] loss=3.6428
+  train [17/31] loss=3.3677
+  train [18/31] loss=3.3202
+  train [19/31] loss=3.5207
+  train [20/31] loss=3.3520
+  train [21/31] loss=3.5742
+  train [22/31] loss=3.5960
+  train [23/31] loss=3.3817
+  train [24/31] loss=3.4995
+  train [25/31] loss=3.4151
+  train [26/31] loss=3.5736
+  train [27/31] loss=3.3753
+  train [28/31] loss=3.7229
+  train [29/31] loss=3.3571
+  train [30/31] loss=3.5903
+  train [31/31] loss=3.5119
+Epoch 070 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 070 | train 52s | val 20s | loss 3.5107 | val C-index 0.7133 (650 pts, 241 events) | HPV+OPC<=10PY 0.6990 (115/23) | HPV+OPC 0.7006 (208/47)
+  saved periodic checkpoint checkpoint_epoch_070.pth
+Epoch 071 training...
+  train [1/31] loss=3.4349
+  train [2/31] loss=3.1395
+  train [3/31] loss=3.6170
+  train [4/31] loss=3.3214
+  train [5/31] loss=3.4274
+  train [6/31] loss=3.4452
+  train [7/31] loss=3.2269
+  train [8/31] loss=3.5509
+  train [9/31] loss=3.6571
+  train [10/31] loss=3.5254
+  train [11/31] loss=3.5432
+  train [12/31] loss=3.7226
+  train [13/31] loss=3.4724
+  train [14/31] loss=3.3029
+  train [15/31] loss=3.4837
+  train [16/31] loss=3.6986
+  train [17/31] loss=3.6310
+  train [18/31] loss=3.3503
+  train [19/31] loss=3.7137
+  train [20/31] loss=3.4529
+  train [21/31] loss=3.6479
+  train [22/31] loss=3.6535
+  train [23/31] loss=3.6468
+  train [24/31] loss=3.7981
+  train [25/31] loss=3.4232
+  train [26/31] loss=3.4833
+  train [27/31] loss=3.6082
+  train [28/31] loss=3.1280
+  train [29/31] loss=3.8283
+  train [30/31] loss=3.3870
+  train [31/31] loss=3.2255
+Epoch 071 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 071 | train 52s | val 19s | loss 3.5015 | val C-index 0.7214 (650 pts, 241 events) | HPV+OPC<=10PY 0.6702 (115/23) | HPV+OPC 0.6668 (208/47)
+Epoch 072 training...
+  train [1/31] loss=3.7884
+  train [2/31] loss=3.6162
+  train [3/31] loss=3.4520
+  train [4/31] loss=3.3307
+  train [5/31] loss=3.5501
+  train [6/31] loss=3.6296
+  train [7/31] loss=3.3197
+  train [8/31] loss=3.6449
+  train [9/31] loss=3.4069
+  train [10/31] loss=3.7243
+  train [11/31] loss=3.7173
+  train [12/31] loss=3.8990
+  train [13/31] loss=3.7696
+  train [14/31] loss=3.2879
+  train [15/31] loss=3.6465
+  train [16/31] loss=3.3948
+  train [17/31] loss=3.4297
+  train [18/31] loss=3.3182
+  train [19/31] loss=3.4920
+  train [20/31] loss=3.3226
+  train [21/31] loss=3.4209
+  train [22/31] loss=3.5026
+  train [23/31] loss=3.1982
+  train [24/31] loss=3.3449
+  train [25/31] loss=3.4259
+  train [26/31] loss=3.3774
+  train [27/31] loss=3.2580
+  train [28/31] loss=3.5412
+  train [29/31] loss=3.5430
+  train [30/31] loss=3.3637
+  train [31/31] loss=3.9184
+Epoch 072 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 072 | train 51s | val 19s | loss 3.5043 | val C-index 0.7163 (650 pts, 241 events) | HPV+OPC<=10PY 0.7242 (115/23) | HPV+OPC 0.7311 (208/47)
+Epoch 073 training...
+  train [1/31] loss=3.7215
+  train [2/31] loss=3.5623
+  train [3/31] loss=3.4414
+  train [4/31] loss=3.6653
+  train [5/31] loss=3.4218
+  train [6/31] loss=3.5404
+  train [7/31] loss=3.2304
+  train [8/31] loss=3.5606
+  train [9/31] loss=3.4193
+  train [10/31] loss=3.4365
+  train [11/31] loss=3.3960
+  train [12/31] loss=3.5596
+  train [13/31] loss=3.6733
+  train [14/31] loss=3.6649
+  train [15/31] loss=3.3387
+  train [16/31] loss=3.4348
+  train [17/31] loss=3.5587
+  train [18/31] loss=3.5753
+  train [19/31] loss=3.5542
+  train [20/31] loss=3.2688
+  train [21/31] loss=3.4298
+  train [22/31] loss=3.4818
+  train [23/31] loss=3.3229
+  train [24/31] loss=3.4979
+  train [25/31] loss=3.4853
+  train [26/31] loss=3.3737
+  train [27/31] loss=3.1543
+  train [28/31] loss=3.3492
+  train [29/31] loss=3.4523
+  train [30/31] loss=3.6138
+  train [31/31] loss=3.5077
+Epoch 073 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 073 | train 51s | val 19s | loss 3.4740 | val C-index 0.7289 (650 pts, 241 events) | HPV+OPC<=10PY 0.6970 (115/23) | HPV+OPC 0.7033 (208/47)
+Epoch 074 training...
+  train [1/31] loss=3.1788
+  train [2/31] loss=3.7325
+  train [3/31] loss=3.6141
+  train [4/31] loss=3.5735
+  train [5/31] loss=3.1428
+  train [6/31] loss=3.3446
+  train [7/31] loss=3.5237
+  train [8/31] loss=3.3935
+  train [9/31] loss=3.5807
+  train [10/31] loss=3.8005
+  train [11/31] loss=3.4420
+  train [12/31] loss=3.0784
+  train [13/31] loss=3.4957
+  train [14/31] loss=3.2406
+  train [15/31] loss=3.2418
+  train [16/31] loss=3.7420
+  train [17/31] loss=3.3654
+  train [18/31] loss=3.2937
+  train [19/31] loss=3.5876
+  train [20/31] loss=3.3893
+  train [21/31] loss=3.3753
+  train [22/31] loss=3.6191
+  train [23/31] loss=3.0622
+  train [24/31] loss=3.2614
+  train [25/31] loss=3.3715
+  train [26/31] loss=3.7726
+  train [27/31] loss=3.6690
+  train [28/31] loss=3.5807
+  train [29/31] loss=3.2873
+  train [30/31] loss=3.1562
+  train [31/31] loss=3.2477
+Epoch 074 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 074 | train 51s | val 19s | loss 3.4246 | val C-index 0.7253 (650 pts, 241 events) | HPV+OPC<=10PY 0.6909 (115/23) | HPV+OPC 0.7026 (208/47)
+Epoch 075 training...
+  train [1/31] loss=3.7570
+  train [2/31] loss=3.4925
+  train [3/31] loss=3.4974
+  train [4/31] loss=3.4191
+  train [5/31] loss=3.2024
+  train [6/31] loss=3.6483
+  train [7/31] loss=3.4070
+  train [8/31] loss=3.2092
+  train [9/31] loss=3.5780
+  train [10/31] loss=3.4173
+  train [11/31] loss=3.7243
+  train [12/31] loss=3.4445
+  train [13/31] loss=3.2544
+  train [14/31] loss=3.8050
+  train [15/31] loss=3.3679
+  train [16/31] loss=3.4132
+  train [17/31] loss=3.0245
+  train [18/31] loss=3.4216
+  train [19/31] loss=3.4834
+  train [20/31] loss=3.1612
+  train [21/31] loss=3.6960
+  train [22/31] loss=3.3445
+  train [23/31] loss=3.5007
+  train [24/31] loss=3.4934
+  train [25/31] loss=3.5039
+  train [26/31] loss=3.5054
+  train [27/31] loss=3.5999
+  train [28/31] loss=3.5395
+  train [29/31] loss=3.7268
+  train [30/31] loss=3.5018
+  train [31/31] loss=3.5740
+Epoch 075 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 075 | train 51s | val 19s | loss 3.4747 | val C-index 0.7192 (650 pts, 241 events) | HPV+OPC<=10PY 0.7126 (115/23) | HPV+OPC 0.7124 (208/47)
+Epoch 076 training...
+  train [1/31] loss=3.5210
+  train [2/31] loss=3.4711
+  train [3/31] loss=3.7996
+  train [4/31] loss=3.0918
+  train [5/31] loss=3.4521
+  train [6/31] loss=3.2201
+  train [7/31] loss=3.4118
+  train [8/31] loss=3.3882
+  train [9/31] loss=3.5383
+  train [10/31] loss=3.3600
+  train [11/31] loss=3.3182
+  train [12/31] loss=3.2017
+  train [13/31] loss=3.3297
+  train [14/31] loss=3.4189
+  train [15/31] loss=3.1999
+  train [16/31] loss=3.3544
+  train [17/31] loss=3.6169
+  train [18/31] loss=3.4390
+  train [19/31] loss=3.4983
+  train [20/31] loss=3.6259
+  train [21/31] loss=3.3637
+  train [22/31] loss=3.2587
+  train [23/31] loss=3.5151
+  train [24/31] loss=3.7394
+  train [25/31] loss=3.2280
+  train [26/31] loss=3.5508
+  train [27/31] loss=3.0157
+  train [28/31] loss=3.3671
+  train [29/31] loss=3.3244
+  train [30/31] loss=3.9525
+  train [31/31] loss=3.3846
+Epoch 076 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 076 | train 51s | val 19s | loss 3.4180 | val C-index 0.7185 (650 pts, 241 events) | HPV+OPC<=10PY 0.6672 (115/23) | HPV+OPC 0.6936 (208/47)
+Epoch 077 training...
+  train [1/31] loss=3.5804
+  train [2/31] loss=3.3221
+  train [3/31] loss=3.3332
+  train [4/31] loss=3.4689
+  train [5/31] loss=3.2311
+  train [6/31] loss=3.4109
+  train [7/31] loss=3.3942
+  train [8/31] loss=3.5547
+  train [9/31] loss=3.0546
+  train [10/31] loss=3.4715
+  train [11/31] loss=3.3060
+  train [12/31] loss=3.4353
+  train [13/31] loss=3.3837
+  train [14/31] loss=3.5819
+  train [15/31] loss=3.7974
+  train [16/31] loss=3.2847
+  train [17/31] loss=3.5054
+  train [18/31] loss=3.5825
+  train [19/31] loss=3.5122
+  train [20/31] loss=3.3397
+  train [21/31] loss=3.5194
+  train [22/31] loss=3.5530
+  train [23/31] loss=3.7535
+  train [24/31] loss=3.4517
+  train [25/31] loss=3.1381
+  train [26/31] loss=3.3493
+  train [27/31] loss=3.3450
+  train [28/31] loss=3.7405
+  train [29/31] loss=3.3546
+  train [30/31] loss=3.4311
+  train [31/31] loss=3.2823
+Epoch 077 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 077 | train 51s | val 19s | loss 3.4345 | val C-index 0.7217 (650 pts, 241 events) | HPV+OPC<=10PY 0.6601 (115/23) | HPV+OPC 0.6658 (208/47)
+Epoch 078 training...
+  train [1/31] loss=3.3380
+  train [2/31] loss=3.4023
+  train [3/31] loss=3.3744
+  train [4/31] loss=3.5576
+  train [5/31] loss=3.5612
+  train [6/31] loss=3.6141
+  train [7/31] loss=3.4945
+  train [8/31] loss=3.4367
+  train [9/31] loss=3.4039
+  train [10/31] loss=3.3405
+  train [11/31] loss=3.4503
+  train [12/31] loss=3.2567
+  train [13/31] loss=3.4414
+  train [14/31] loss=3.3451
+  train [15/31] loss=3.6162
+  train [16/31] loss=3.6560
+  train [17/31] loss=3.3808
+  train [18/31] loss=3.6600
+  train [19/31] loss=3.3283
+  train [20/31] loss=3.1217
+  train [21/31] loss=3.6081
+  train [22/31] loss=3.7552
+  train [23/31] loss=3.4943
+  train [24/31] loss=3.2323
+  train [25/31] loss=3.5133
+  train [26/31] loss=3.6593
+  train [27/31] loss=3.5820
+  train [28/31] loss=3.4175
+  train [29/31] loss=3.6079
+  train [30/31] loss=3.4599
+  train [31/31] loss=3.4145
+Epoch 078 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 078 | train 51s | val 19s | loss 3.4685 | val C-index 0.7226 (650 pts, 241 events) | HPV+OPC<=10PY 0.6904 (115/23) | HPV+OPC 0.6857 (208/47)
+Epoch 079 training...
+  train [1/31] loss=3.2254
+  train [2/31] loss=3.3923
+  train [3/31] loss=3.5422
+  train [4/31] loss=3.4885
+  train [5/31] loss=3.5305
+  train [6/31] loss=3.6800
+  train [7/31] loss=3.5067
+  train [8/31] loss=3.5650
+  train [9/31] loss=3.7363
+  train [10/31] loss=3.5555
+  train [11/31] loss=3.4604
+  train [12/31] loss=3.7716
+  train [13/31] loss=3.5437
+  train [14/31] loss=3.5437
+  train [15/31] loss=3.3358
+  train [16/31] loss=3.5402
+  train [17/31] loss=3.2345
+  train [18/31] loss=3.2801
+  train [19/31] loss=3.4538
+  train [20/31] loss=3.7920
+  train [21/31] loss=3.2347
+  train [22/31] loss=3.6016
+  train [23/31] loss=3.3761
+  train [24/31] loss=3.4108
+  train [25/31] loss=3.4899
+  train [26/31] loss=3.5732
+  train [27/31] loss=3.3334
+  train [28/31] loss=3.4171
+  train [29/31] loss=3.5834
+  train [30/31] loss=3.3257
+  train [31/31] loss=3.4244
+Epoch 079 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 079 | train 52s | val 19s | loss 3.4822 | val C-index 0.7163 (650 pts, 241 events) | HPV+OPC<=10PY 0.6909 (115/23) | HPV+OPC 0.6907 (208/47)
+Epoch 080 training...
+  train [1/31] loss=3.4420
+  train [2/31] loss=3.6566
+  train [3/31] loss=3.6363
+  train [4/31] loss=3.3896
+  train [5/31] loss=3.4750
+  train [6/31] loss=3.4020
+  train [7/31] loss=3.4943
+  train [8/31] loss=3.3073
+  train [9/31] loss=3.5978
+  train [10/31] loss=3.5621
+  train [11/31] loss=3.2012
+  train [12/31] loss=3.2495
+  train [13/31] loss=3.6141
+  train [14/31] loss=3.7458
+  train [15/31] loss=3.2207
+  train [16/31] loss=3.4522
+  train [17/31] loss=3.5807
+  train [18/31] loss=3.5021
+  train [19/31] loss=3.3696
+  train [20/31] loss=3.5443
+  train [21/31] loss=3.3351
+  train [22/31] loss=3.3785
+  train [23/31] loss=3.4332
+  train [24/31] loss=3.6360
+  train [25/31] loss=3.5954
+  train [26/31] loss=3.3200
+  train [27/31] loss=3.6620
+  train [28/31] loss=3.5044
+  train [29/31] loss=3.3573
+  train [30/31] loss=3.3721
+  train [31/31] loss=3.3110
+Epoch 080 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 080 | train 51s | val 20s | loss 3.4628 | val C-index 0.7141 (650 pts, 241 events) | HPV+OPC<=10PY 0.6727 (115/23) | HPV+OPC 0.6553 (208/47)
+  saved periodic checkpoint checkpoint_epoch_080.pth
+Epoch 081 training...
+  train [1/31] loss=3.6430
+  train [2/31] loss=3.4617
+  train [3/31] loss=3.5555
+  train [4/31] loss=3.5314
+  train [5/31] loss=3.5385
+  train [6/31] loss=3.5459
+  train [7/31] loss=3.2975
+  train [8/31] loss=3.2779
+  train [9/31] loss=3.5900
+  train [10/31] loss=3.0783
+  train [11/31] loss=3.6550
+  train [12/31] loss=3.5601
+  train [13/31] loss=3.6168
+  train [14/31] loss=3.4576
+  train [15/31] loss=3.3151
+  train [16/31] loss=3.4191
+  train [17/31] loss=3.4469
+  train [18/31] loss=3.6243
+  train [19/31] loss=3.3606
+  train [20/31] loss=3.1328
+  train [21/31] loss=3.6073
+  train [22/31] loss=3.7212
+  train [23/31] loss=3.3880
+  train [24/31] loss=3.3118
+  train [25/31] loss=3.6414
+  train [26/31] loss=3.5766
+  train [27/31] loss=3.3829
+  train [28/31] loss=3.3949
+  train [29/31] loss=3.4932
+  train [30/31] loss=3.2677
+  train [31/31] loss=3.5943
+Epoch 081 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 081 | train 52s | val 19s | loss 3.4673 | val C-index 0.6961 (650 pts, 241 events) | HPV+OPC<=10PY 0.6505 (115/23) | HPV+OPC 0.6675 (208/47)
+Epoch 082 training...
+  train [1/31] loss=3.6690
+  train [2/31] loss=3.5234
+  train [3/31] loss=3.6384
+  train [4/31] loss=3.7826
+  train [5/31] loss=3.4636
+  train [6/31] loss=3.4628
+  train [7/31] loss=3.4699
+  train [8/31] loss=3.3268
+  train [9/31] loss=3.7794
+  train [10/31] loss=3.4175
+  train [11/31] loss=3.5384
+  train [12/31] loss=3.5286
+  train [13/31] loss=3.4867
+  train [14/31] loss=3.4385
+  train [15/31] loss=3.0559
+  train [16/31] loss=3.2707
+  train [17/31] loss=3.4456
+  train [18/31] loss=3.3353
+  train [19/31] loss=3.7611
+  train [20/31] loss=3.2594
+  train [21/31] loss=3.3092
+  train [22/31] loss=3.5099
+  train [23/31] loss=3.3603
+  train [24/31] loss=3.5211
+  train [25/31] loss=3.7638
+  train [26/31] loss=3.3102
+  train [27/31] loss=3.8578
+  train [28/31] loss=3.4425
+  train [29/31] loss=3.5087
+  train [30/31] loss=3.4070
+  train [31/31] loss=3.4878
+Epoch 082 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 082 | train 51s | val 19s | loss 3.4881 | val C-index 0.7230 (650 pts, 241 events) | HPV+OPC<=10PY 0.7056 (115/23) | HPV+OPC 0.7063 (208/47)
+Epoch 083 training...
+  train [1/31] loss=3.3729
+  train [2/31] loss=3.6160
+  train [3/31] loss=3.1910
+  train [4/31] loss=3.5243
+  train [5/31] loss=3.4297
+  train [6/31] loss=3.6001
+  train [7/31] loss=3.4531
+  train [8/31] loss=3.4576
+  train [9/31] loss=3.3898
+  train [10/31] loss=3.2473
+  train [11/31] loss=3.6232
+  train [12/31] loss=3.3382
+  train [13/31] loss=3.4088
+  train [14/31] loss=3.2515
+  train [15/31] loss=3.1525
+  train [16/31] loss=3.3083
+  train [17/31] loss=3.6929
+  train [18/31] loss=3.6931
+  train [19/31] loss=3.5748
+  train [20/31] loss=3.5476
+  train [21/31] loss=3.5391
+  train [22/31] loss=3.6234
+  train [23/31] loss=3.4878
+  train [24/31] loss=3.6052
+  train [25/31] loss=3.3669
+  train [26/31] loss=3.3816
+  train [27/31] loss=3.3051
+  train [28/31] loss=3.4685
+  train [29/31] loss=3.3238
+  train [30/31] loss=3.4352
+  train [31/31] loss=3.4983
+Epoch 083 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 083 | train 52s | val 20s | loss 3.4486 | val C-index 0.7231 (650 pts, 241 events) | HPV+OPC<=10PY 0.7045 (115/23) | HPV+OPC 0.7019 (208/47)
+Epoch 084 training...
+  train [1/31] loss=3.7152
+  train [2/31] loss=3.4548
+  train [3/31] loss=3.1882
+  train [4/31] loss=3.5354
+  train [5/31] loss=3.7916
+  train [6/31] loss=3.6293
+  train [7/31] loss=2.9956
+  train [8/31] loss=3.3993
+  train [9/31] loss=3.4832
+  train [10/31] loss=3.3182
+  train [11/31] loss=3.3291
+  train [12/31] loss=3.3962
+  train [13/31] loss=3.3954
+  train [14/31] loss=3.3962
+  train [15/31] loss=3.1635
+  train [16/31] loss=3.5705
+  train [17/31] loss=3.7129
+  train [18/31] loss=3.3238
+  train [19/31] loss=3.5044
+  train [20/31] loss=3.6996
+  train [21/31] loss=3.6753
+  train [22/31] loss=3.3300
+  train [23/31] loss=3.0664
+  train [24/31] loss=3.7281
+  train [25/31] loss=3.1465
+  train [26/31] loss=3.3366
+  train [27/31] loss=3.3423
+  train [28/31] loss=3.5425
+  train [29/31] loss=3.3101
+  train [30/31] loss=3.5123
+  train [31/31] loss=3.4279
+Epoch 084 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 084 | train 51s | val 20s | loss 3.4329 | val C-index 0.7257 (650 pts, 241 events) | HPV+OPC<=10PY 0.7091 (115/23) | HPV+OPC 0.6876 (208/47)
+Epoch 085 training...
+  train [1/31] loss=3.3141
+  train [2/31] loss=3.3825
+  train [3/31] loss=3.4512
+  train [4/31] loss=3.2448
+  train [5/31] loss=3.4446
+  train [6/31] loss=3.2247
+  train [7/31] loss=3.2123
+  train [8/31] loss=3.5132
+  train [9/31] loss=3.2357
+  train [10/31] loss=3.1074
+  train [11/31] loss=3.5398
+  train [12/31] loss=3.2127
+  train [13/31] loss=3.2651
+  train [14/31] loss=3.1865
+  train [15/31] loss=3.7534
+  train [16/31] loss=3.6435
+  train [17/31] loss=3.1505
+  train [18/31] loss=3.5275
+  train [19/31] loss=3.3716
+  train [20/31] loss=3.5552
+  train [21/31] loss=3.1090
+  train [22/31] loss=3.2004
+  train [23/31] loss=3.5856
+  train [24/31] loss=3.3730
+  train [25/31] loss=3.3929
+  train [26/31] loss=3.6378
+  train [27/31] loss=3.4578
+  train [28/31] loss=3.4787
+  train [29/31] loss=3.5360
+  train [30/31] loss=3.4899
+  train [31/31] loss=3.4141
+Epoch 085 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 085 | train 50s | val 20s | loss 3.3875 | val C-index 0.6990 (650 pts, 241 events) | HPV+OPC<=10PY 0.6500 (115/23) | HPV+OPC 0.6761 (208/47)
+Epoch 086 training...
+  train [1/31] loss=3.5430
+  train [2/31] loss=3.3761
+  train [3/31] loss=3.4949
+  train [4/31] loss=3.2846
+  train [5/31] loss=3.2933
+  train [6/31] loss=3.4739
+  train [7/31] loss=3.7642
+  train [8/31] loss=3.3164
+  train [9/31] loss=3.4246
+  train [10/31] loss=3.3238
+  train [11/31] loss=3.2334
+  train [12/31] loss=3.3934
+  train [13/31] loss=3.5908
+  train [14/31] loss=3.5800
+  train [15/31] loss=3.6213
+  train [16/31] loss=3.1416
+  train [17/31] loss=3.4862
+  train [18/31] loss=3.2595
+  train [19/31] loss=2.9848
+  train [20/31] loss=3.5323
+  train [21/31] loss=3.7409
+  train [22/31] loss=3.4811
+  train [23/31] loss=3.4318
+  train [24/31] loss=3.3835
+  train [25/31] loss=3.3659
+  train [26/31] loss=3.4833
+  train [27/31] loss=3.2736
+  train [28/31] loss=3.6713
+  train [29/31] loss=3.2930
+  train [30/31] loss=3.5743
+  train [31/31] loss=3.5245
+Epoch 086 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 086 | train 51s | val 20s | loss 3.4304 | val C-index 0.7205 (650 pts, 241 events) | HPV+OPC<=10PY 0.7182 (115/23) | HPV+OPC 0.6956 (208/47)
+Epoch 087 training...
+  train [1/31] loss=3.2741
+  train [2/31] loss=3.7455
+  train [3/31] loss=3.0705
+  train [4/31] loss=3.3873
+  train [5/31] loss=3.1803
+  train [6/31] loss=3.2734
+  train [7/31] loss=3.1401
+  train [8/31] loss=3.6363
+  train [9/31] loss=3.5181
+  train [10/31] loss=3.6646
+  train [11/31] loss=3.4701
+  train [12/31] loss=3.4839
+  train [13/31] loss=3.3835
+  train [14/31] loss=3.0402
+  train [15/31] loss=3.4108
+  train [16/31] loss=3.6681
+  train [17/31] loss=3.4696
+  train [18/31] loss=3.3473
+  train [19/31] loss=3.1526
+  train [20/31] loss=3.3950
+  train [21/31] loss=3.1806
+  train [22/31] loss=3.2534
+  train [23/31] loss=3.6811
+  train [24/31] loss=3.3739
+  train [25/31] loss=3.6572
+  train [26/31] loss=3.4881
+  train [27/31] loss=3.4349
+  train [28/31] loss=3.8062
+  train [29/31] loss=3.7000
+  train [30/31] loss=3.3601
+  train [31/31] loss=3.5034
+Epoch 087 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 087 | train 51s | val 20s | loss 3.4242 | val C-index 0.7021 (650 pts, 241 events) | HPV+OPC<=10PY 0.6747 (115/23) | HPV+OPC 0.6681 (208/47)
+Epoch 088 training...
+  train [1/31] loss=3.7043
+  train [2/31] loss=3.5941
+  train [3/31] loss=3.2745
+  train [4/31] loss=3.5856
+  train [5/31] loss=3.5076
+  train [6/31] loss=3.4584
+  train [7/31] loss=3.3744
+  train [8/31] loss=3.3394
+  train [9/31] loss=3.2533
+  train [10/31] loss=3.4360
+  train [11/31] loss=3.0150
+  train [12/31] loss=3.4659
+  train [13/31] loss=3.3942
+  train [14/31] loss=3.3413
+  train [15/31] loss=3.4303
+  train [16/31] loss=3.3301
+  train [17/31] loss=3.6293
+  train [18/31] loss=3.7420
+  train [19/31] loss=3.3495
+  train [20/31] loss=3.4563
+  train [21/31] loss=3.3191
+  train [22/31] loss=3.7089
+  train [23/31] loss=3.6257
+  train [24/31] loss=3.7325
+  train [25/31] loss=3.5952
+  train [26/31] loss=3.4021
+  train [27/31] loss=3.4361
+  train [28/31] loss=3.5093
+  train [29/31] loss=3.4297
+  train [30/31] loss=3.4197
+  train [31/31] loss=3.4457
+Epoch 088 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 088 | train 52s | val 20s | loss 3.4615 | val C-index 0.7086 (650 pts, 241 events) | HPV+OPC<=10PY 0.6975 (115/23) | HPV+OPC 0.6931 (208/47)
+Epoch 089 training...
+  train [1/31] loss=3.4884
+  train [2/31] loss=3.7706
+  train [3/31] loss=3.5881
+  train [4/31] loss=3.7528
+  train [5/31] loss=3.3908
+  train [6/31] loss=3.3299
+  train [7/31] loss=3.4882
+  train [8/31] loss=3.3896
+  train [9/31] loss=3.2472
+  train [10/31] loss=3.3232
+  train [11/31] loss=3.3094
+  train [12/31] loss=3.3460
+  train [13/31] loss=3.3197
+  train [14/31] loss=3.2006
+  train [15/31] loss=3.1314
+  train [16/31] loss=3.2752
+  train [17/31] loss=3.2511
+  train [18/31] loss=3.4622
+  train [19/31] loss=3.4830
+  train [20/31] loss=3.3837
+  train [21/31] loss=3.5174
+  train [22/31] loss=3.2245
+  train [23/31] loss=3.3247
+  train [24/31] loss=3.7691
+  train [25/31] loss=3.2278
+  train [26/31] loss=3.5693
+  train [27/31] loss=3.6299
+  train [28/31] loss=3.1947
+  train [29/31] loss=3.1310
+  train [30/31] loss=3.3248
+  train [31/31] loss=3.3659
+Epoch 089 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 089 | train 52s | val 20s | loss 3.3939 | val C-index 0.7075 (650 pts, 241 events) | HPV+OPC<=10PY 0.6924 (115/23) | HPV+OPC 0.6623 (208/47)
+Epoch 090 training...
+  train [1/31] loss=3.5524
+  train [2/31] loss=3.3561
+  train [3/31] loss=3.4314
+  train [4/31] loss=3.2888
+  train [5/31] loss=3.5194
+  train [6/31] loss=3.2650
+  train [7/31] loss=3.3299
+  train [8/31] loss=3.5928
+  train [9/31] loss=3.3174
+  train [10/31] loss=3.4797
+  train [11/31] loss=3.2762
+  train [12/31] loss=3.2105
+  train [13/31] loss=3.2084
+  train [14/31] loss=3.3447
+  train [15/31] loss=3.5631
+  train [16/31] loss=3.3496
+  train [17/31] loss=3.5044
+  train [18/31] loss=3.7153
+  train [19/31] loss=3.3242
+  train [20/31] loss=3.7520
+  train [21/31] loss=3.6417
+  train [22/31] loss=3.4798
+  train [23/31] loss=3.2588
+  train [24/31] loss=3.5746
+  train [25/31] loss=3.7432
+  train [26/31] loss=3.6006
+  train [27/31] loss=3.3933
+  train [28/31] loss=3.4007
+  train [29/31] loss=3.2119
+  train [30/31] loss=3.1600
+  train [31/31] loss=3.5193
+Epoch 090 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 090 | train 51s | val 20s | loss 3.4311 | val C-index 0.7113 (650 pts, 241 events) | HPV+OPC<=10PY 0.7045 (115/23) | HPV+OPC 0.6943 (208/47)
+  saved periodic checkpoint checkpoint_epoch_090.pth
+Epoch 091 training...
+  train [1/31] loss=3.3492
+  train [2/31] loss=3.7132
+  train [3/31] loss=3.5250
+  train [4/31] loss=3.6285
+  train [5/31] loss=3.6227
+  train [6/31] loss=3.4788
+  train [7/31] loss=3.3788
+  train [8/31] loss=3.4213
+  train [9/31] loss=3.7840
+  train [10/31] loss=3.6910
+  train [11/31] loss=3.5619
+  train [12/31] loss=3.3357
+  train [13/31] loss=3.4597
+  train [14/31] loss=3.3232
+  train [15/31] loss=3.2307
+  train [16/31] loss=3.6677
+  train [17/31] loss=3.4559
+  train [18/31] loss=3.6995
+  train [19/31] loss=3.6127
+  train [20/31] loss=3.2875
+  train [21/31] loss=3.4589
+  train [22/31] loss=3.5860
+  train [23/31] loss=3.4667
+  train [24/31] loss=3.3241
+  train [25/31] loss=3.6143
+  train [26/31] loss=3.1801
+  train [27/31] loss=3.5486
+  train [28/31] loss=3.9493
+  train [29/31] loss=3.5626
+  train [30/31] loss=3.2154
+  train [31/31] loss=3.2449
+Epoch 091 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 091 | train 51s | val 20s | loss 3.4961 | val C-index 0.7061 (650 pts, 241 events) | HPV+OPC<=10PY 0.6626 (115/23) | HPV+OPC 0.6629 (208/47)
+Epoch 092 training...
+  train [1/31] loss=3.3831
+  train [2/31] loss=3.2916
+  train [3/31] loss=3.4891
+  train [4/31] loss=3.3890
+  train [5/31] loss=3.2934
+  train [6/31] loss=3.2701
+  train [7/31] loss=3.4687
+  train [8/31] loss=3.1680
+  train [9/31] loss=3.7052
+  train [10/31] loss=3.2857
+  train [11/31] loss=3.6343
+  train [12/31] loss=3.4146
+  train [13/31] loss=3.0775
+  train [14/31] loss=3.0884
+  train [15/31] loss=3.6515
+  train [16/31] loss=3.5102
+  train [17/31] loss=3.4950
+  train [18/31] loss=3.1600
+  train [19/31] loss=3.5141
+  train [20/31] loss=3.5573
+  train [21/31] loss=3.6109
+  train [22/31] loss=3.1058
+  train [23/31] loss=3.4464
+  train [24/31] loss=3.3668
+  train [25/31] loss=3.5945
+  train [26/31] loss=3.3476
+  train [27/31] loss=3.8690
+  train [28/31] loss=3.3088
+  train [29/31] loss=3.7459
+  train [30/31] loss=3.2916
+  train [31/31] loss=3.2578
+Epoch 092 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 092 | train 52s | val 20s | loss 3.4126 | val C-index 0.7055 (650 pts, 241 events) | HPV+OPC<=10PY 0.6803 (115/23) | HPV+OPC 0.6606 (208/47)
+Epoch 093 training...
+  train [1/31] loss=3.0402
+  train [2/31] loss=3.2426
+  train [3/31] loss=3.3163
+  train [4/31] loss=3.4383
+  train [5/31] loss=3.4983
+  train [6/31] loss=3.3441
+  train [7/31] loss=3.5153
+  train [8/31] loss=3.8095
+  train [9/31] loss=3.4309
+  train [10/31] loss=3.3404
+  train [11/31] loss=3.3222
+  train [12/31] loss=3.2155
+  train [13/31] loss=3.1821
+  train [14/31] loss=3.1957
+  train [15/31] loss=3.5178
+  train [16/31] loss=3.3690
+  train [17/31] loss=3.2006
+  train [18/31] loss=3.3391
+  train [19/31] loss=3.1221
+  train [20/31] loss=3.3014
+  train [21/31] loss=3.4674
+  train [22/31] loss=3.5370
+  train [23/31] loss=3.3045
+  train [24/31] loss=3.1613
+  train [25/31] loss=3.4512
+  train [26/31] loss=3.3524
+  train [27/31] loss=3.5958
+  train [28/31] loss=3.5594
+  train [29/31] loss=3.2771
+  train [30/31] loss=3.6864
+  train [31/31] loss=3.3776
+Epoch 093 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 093 | train 50s | val 20s | loss 3.3713 | val C-index 0.7004 (650 pts, 241 events) | HPV+OPC<=10PY 0.6646 (115/23) | HPV+OPC 0.6388 (208/47)
+Epoch 094 training...
+  train [1/31] loss=3.5372
+  train [2/31] loss=3.3539
+  train [3/31] loss=3.6688
+  train [4/31] loss=3.7003
+  train [5/31] loss=3.3322
+  train [6/31] loss=3.2248
+  train [7/31] loss=3.0626
+  train [8/31] loss=3.3270
+  train [9/31] loss=3.5469
+  train [10/31] loss=3.3350
+  train [11/31] loss=3.5360
+  train [12/31] loss=3.1430
+  train [13/31] loss=3.4219
+  train [14/31] loss=3.4855
+  train [15/31] loss=3.6655
+  train [16/31] loss=3.7939
+  train [17/31] loss=3.0501
+  train [18/31] loss=3.4797
+  train [19/31] loss=3.5016
+  train [20/31] loss=3.2041
+  train [21/31] loss=3.8001
+  train [22/31] loss=3.4216
+  train [23/31] loss=3.2123
+  train [24/31] loss=3.3415
+  train [25/31] loss=3.7125
+  train [26/31] loss=3.6816
+  train [27/31] loss=3.6408
+  train [28/31] loss=3.4257
+  train [29/31] loss=3.1767
+  train [30/31] loss=3.4407
+  train [31/31] loss=3.4172
+Epoch 094 train done in 50s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 094 | train 50s | val 20s | loss 3.4400 | val C-index 0.7094 (650 pts, 241 events) | HPV+OPC<=10PY 0.6939 (115/23) | HPV+OPC 0.6792 (208/47)
+Epoch 095 training...
+  train [1/31] loss=3.4457
+  train [2/31] loss=3.2137
+  train [3/31] loss=3.3446
+  train [4/31] loss=3.4610
+  train [5/31] loss=3.3290
+  train [6/31] loss=3.4854
+  train [7/31] loss=3.3542
+  train [8/31] loss=3.6122
+  train [9/31] loss=3.2765
+  train [10/31] loss=3.4221
+  train [11/31] loss=3.2025
+  train [12/31] loss=3.3190
+  train [13/31] loss=3.2587
+  train [14/31] loss=3.5766
+  train [15/31] loss=3.7227
+  train [16/31] loss=3.4621
+  train [17/31] loss=3.5878
+  train [18/31] loss=3.4468
+  train [19/31] loss=3.5320
+  train [20/31] loss=3.0884
+  train [21/31] loss=3.2808
+  train [22/31] loss=3.4646
+  train [23/31] loss=3.7561
+  train [24/31] loss=3.6496
+  train [25/31] loss=3.3776
+  train [26/31] loss=3.5123
+  train [27/31] loss=3.4479
+  train [28/31] loss=3.1376
+  train [29/31] loss=3.6500
+  train [30/31] loss=3.3423
+  train [31/31] loss=3.1701
+Epoch 095 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 095 | train 51s | val 20s | loss 3.4171 | val C-index 0.7052 (650 pts, 241 events) | HPV+OPC<=10PY 0.6545 (115/23) | HPV+OPC 0.6293 (208/47)
+Epoch 096 training...
+  train [1/31] loss=3.3923
+  train [2/31] loss=3.3702
+  train [3/31] loss=3.0825
+  train [4/31] loss=3.2389
+  train [5/31] loss=3.4545
+  train [6/31] loss=3.6291
+  train [7/31] loss=3.5212
+  train [8/31] loss=3.3060
+  train [9/31] loss=3.3987
+  train [10/31] loss=3.1257
+  train [11/31] loss=3.2220
+  train [12/31] loss=3.2120
+  train [13/31] loss=3.3945
+  train [14/31] loss=3.2652
+  train [15/31] loss=3.5296
+  train [16/31] loss=3.2570
+  train [17/31] loss=3.3719
+  train [18/31] loss=3.2853
+  train [19/31] loss=3.2640
+  train [20/31] loss=3.5370
+  train [21/31] loss=3.4996
+  train [22/31] loss=3.4835
+  train [23/31] loss=3.5140
+  train [24/31] loss=3.3147
+  train [25/31] loss=3.1600
+  train [26/31] loss=3.4292
+  train [27/31] loss=3.2336
+  train [28/31] loss=3.2290
+  train [29/31] loss=3.0927
+  train [30/31] loss=3.6142
+  train [31/31] loss=3.3861
+Epoch 096 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 096 | train 52s | val 20s | loss 3.3488 | val C-index 0.7148 (650 pts, 241 events) | HPV+OPC<=10PY 0.6758 (115/23) | HPV+OPC 0.6761 (208/47)
+Epoch 097 training...
+  train [1/31] loss=3.4763
+  train [2/31] loss=3.5326
+  train [3/31] loss=3.5451
+  train [4/31] loss=3.4937
+  train [5/31] loss=3.1714
+  train [6/31] loss=3.3769
+  train [7/31] loss=3.1278
+  train [8/31] loss=3.1671
+  train [9/31] loss=3.2550
+  train [10/31] loss=3.5503
+  train [11/31] loss=3.6622
+  train [12/31] loss=3.0377
+  train [13/31] loss=3.0792
+  train [14/31] loss=3.5543
+  train [15/31] loss=3.4598
+  train [16/31] loss=3.1387
+  train [17/31] loss=3.1499
+  train [18/31] loss=2.9982
+  train [19/31] loss=3.3244
+  train [20/31] loss=3.3794
+  train [21/31] loss=3.5067
+  train [22/31] loss=3.8167
+  train [23/31] loss=3.3637
+  train [24/31] loss=3.4387
+  train [25/31] loss=3.3207
+  train [26/31] loss=3.3515
+  train [27/31] loss=3.4511
+  train [28/31] loss=3.4063
+  train [29/31] loss=3.2410
+  train [30/31] loss=3.5493
+  train [31/31] loss=3.1312
+Epoch 097 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 097 | train 51s | val 20s | loss 3.3567 | val C-index 0.7053 (650 pts, 241 events) | HPV+OPC<=10PY 0.7005 (115/23) | HPV+OPC 0.6688 (208/47)
+Epoch 098 training...
+  train [1/31] loss=3.7824
+  train [2/31] loss=3.3497
+  train [3/31] loss=3.4630
+  train [4/31] loss=3.4826
+  train [5/31] loss=3.3596
+  train [6/31] loss=3.5576
+  train [7/31] loss=3.7366
+  train [8/31] loss=3.4795
+  train [9/31] loss=3.2676
+  train [10/31] loss=3.2319
+  train [11/31] loss=3.3413
+  train [12/31] loss=3.3773
+  train [13/31] loss=3.1699
+  train [14/31] loss=3.4043
+  train [15/31] loss=3.3338
+  train [16/31] loss=3.4850
+  train [17/31] loss=3.2508
+  train [18/31] loss=3.1909
+  train [19/31] loss=2.9124
+  train [20/31] loss=3.1831
+  train [21/31] loss=3.2879
+  train [22/31] loss=3.0031
+  train [23/31] loss=3.3178
+  train [24/31] loss=3.2926
+  train [25/31] loss=3.3839
+  train [26/31] loss=3.6679
+  train [27/31] loss=3.6241
+  train [28/31] loss=2.9710
+  train [29/31] loss=3.3793
+  train [30/31] loss=3.7663
+  train [31/31] loss=3.2192
+Epoch 098 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 098 | train 51s | val 20s | loss 3.3636 | val C-index 0.7150 (650 pts, 241 events) | HPV+OPC<=10PY 0.7192 (115/23) | HPV+OPC 0.7036 (208/47)
+Epoch 099 training...
+  train [1/31] loss=3.7105
+  train [2/31] loss=3.4145
+  train [3/31] loss=3.2486
+  train [4/31] loss=3.2199
+  train [5/31] loss=3.3394
+  train [6/31] loss=3.4840
+  train [7/31] loss=3.3885
+  train [8/31] loss=3.6491
+  train [9/31] loss=3.3982
+  train [10/31] loss=3.3877
+  train [11/31] loss=3.6474
+  train [12/31] loss=3.2462
+  train [13/31] loss=3.4320
+  train [14/31] loss=3.5694
+  train [15/31] loss=3.4656
+  train [16/31] loss=3.2562
+  train [17/31] loss=3.2626
+  train [18/31] loss=2.9159
+  train [19/31] loss=3.6317
+  train [20/31] loss=3.1494
+  train [21/31] loss=3.7346
+  train [22/31] loss=3.6050
+  train [23/31] loss=3.6122
+  train [24/31] loss=2.9085
+  train [25/31] loss=3.4475
+  train [26/31] loss=3.3547
+  train [27/31] loss=3.5802
+  train [28/31] loss=3.6460
+  train [29/31] loss=3.3917
+  train [30/31] loss=3.3591
+  train [31/31] loss=3.4869
+Epoch 099 train done in 51s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 099 | train 51s | val 20s | loss 3.4175 | val C-index 0.7148 (650 pts, 241 events) | HPV+OPC<=10PY 0.7096 (115/23) | HPV+OPC 0.6797 (208/47)
+Epoch 100 training...
+  train [1/31] loss=3.4651
+  train [2/31] loss=3.3942
+  train [3/31] loss=3.5743
+  train [4/31] loss=3.4344
+  train [5/31] loss=3.0881
+  train [6/31] loss=3.5166
+  train [7/31] loss=3.0981
+  train [8/31] loss=3.1049
+  train [9/31] loss=3.1555
+  train [10/31] loss=3.1421
+  train [11/31] loss=3.3819
+  train [12/31] loss=3.3565
+  train [13/31] loss=3.2212
+  train [14/31] loss=3.2419
+  train [15/31] loss=3.2881
+  train [16/31] loss=3.4704
+  train [17/31] loss=3.4847
+  train [18/31] loss=3.3469
+  train [19/31] loss=3.4175
+  train [20/31] loss=3.1659
+  train [21/31] loss=3.1050
+  train [22/31] loss=3.2535
+  train [23/31] loss=3.4690
+  train [24/31] loss=3.2976
+  train [25/31] loss=3.4202
+  train [26/31] loss=3.5890
+  train [27/31] loss=3.1776
+  train [28/31] loss=3.3097
+  train [29/31] loss=3.2534
+  train [30/31] loss=3.6761
+  train [31/31] loss=3.2750
+Epoch 100 train done in 52s, validating (geometric crop)...
+  val [1/55]
+  val [5/55]
+  val [10/55]
+  val [15/55]
+  val [20/55]
+  val [25/55]
+  val [30/55]
+  val [35/55]
+  val [40/55]
+  val [45/55]
+  val [50/55]
+  val [55/55]
+Epoch 100 | train 52s | val 20s | loss 3.3282 | val C-index 0.7147 (650 pts, 241 events) | HPV+OPC<=10PY 0.6753 (115/23) | HPV+OPC 0.6772 (208/47)
+  saved periodic checkpoint checkpoint_epoch_100.pth
+Best val C-index: 0.7304 | saved to pfs_cox/outputs/han_ct_seg_radcure_all_nnunet_ct_balanced/checkpoint_best.pth
+CV / external eval: see pfs_cox/scripts/

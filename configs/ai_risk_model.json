@@ -1,0 +1,13 @@
+{
+  "description": "Locked AI-Risk model: Cox regression on the RADCURE training cohort (n = 2,600) of the standardized network score (z) and log2(1 + GTVp mL); cutoff = median AI-Risk of the RADCURE validation cohort (n = 650).",
+  "network_score_inference": "RADCURE training/validation: one central 48 x 256 x 256 patch per CT (airisk.evaluate --center-crop); external cohorts: xy centre, z sliding windows (stride 24), mean over windows; patient score = mean over CT scans",
+  "network_score_mean": 0.03129980476286549,
+  "network_score_sd_ddof0": 1.0412545594671498,
+  "beta_network_z": 1.0459460606511268,
+  "beta_log2_1p_gtvp_ml": 0.051900489580901814,
+  "cutoff": 0.051322853580079486,
+  "label_gtvp": 1,
+  "label_gtvn": 2,
+  "hr_per_sd_network": 2.846089823976404,
+  "hr_per_doubling_1p_gtvp": 1.0532709258670199
+}

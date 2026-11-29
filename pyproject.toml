@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airisk"
+version = "1.0.0"
+description = "AI-Risk: deep learning prognostication from pretreatment CT in head and neck squamous cell carcinoma"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[tool.setuptools]
+packages = ["airisk"]

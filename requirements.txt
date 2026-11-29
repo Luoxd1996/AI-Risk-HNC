@@ -1,0 +1,14 @@
+# PyTorch: install a CUDA build for your system first (https://pytorch.org); tested with torch 2.10
+numpy>=1.26,<2
+pandas>=2.2
+SimpleITK>=2.3
+scipy>=1.11
+scikit-learn>=1.4
+nnunetv2==2.7.0
+TotalSegmentator>=2.4
+nibabel>=5.2
+dynamic_network_architectures==0.4.3
+lifelines>=0.29
+scikit-survival>=0.23
+matplotlib>=3.8
+openpyxl>=3.1

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+outputs/
+manifests/*.csv
+*.nii.gz
+.DS_Store
