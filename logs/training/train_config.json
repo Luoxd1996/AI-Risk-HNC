@@ -1,0 +1,48 @@
+{
+  "manifest": "manifests/radcure_train_val.csv",
+  "output_dir": "outputs/ai_risk_network",
+  "backbone": "nnunet",
+  "pretrained": null,
+  "plans": "configs/nnunet_plans.json",
+  "patch_mode": "merlin",
+  "patch_stats": null,
+  "imagenet_init": false,
+  "epochs": 100,
+  "save_every": 10,
+  "batch_size": 12,
+  "val_batch_size": 12,
+  "grad_accum": 1,
+  "lr": 0.0001,
+  "weight_decay": 1e-05,
+  "num_workers": 4,
+  "val_num_workers": 2,
+  "seed": 42,
+  "amp": false,
+  "no_amp": false,
+  "ties": "breslow",
+  "use_seg": true,
+  "crop_jitter": 30,
+  "crop_mode": "geometric",
+  "augment": "nnunet_ct",
+  "sample_strategy": "balanced",
+  "use_clinical": false,
+  "world_size": 7,
+  "val_mode": "geometric_crop",
+  "input_channels": 2,
+  "clinical_dim": 0,
+  "patch_size_zyx": [
+    48,
+    256,
+    256
+  ],
+  "target_spacing_zyx": [
+    3.0,
+    1.5,
+    1.5
+  ],
+  "roi_size_xyz": [
+    224,
+    224,
+    160
+  ]
+}
