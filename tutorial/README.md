@@ -14,7 +14,7 @@ The same steps, with figures and the outputs of a full run, are in the notebook
 The processed MDACC data of the paper (head and neck crops `<case>.nii.gz` and segmentations `<case>_pred.nii.gz` of
 the 207 planning CTs listed in `data/mdacc/mdacc_scans.csv`; one CT per patient, one patient has three; 1.3 GB) are the
 input of this tutorial. Download them from
-[Google Drive](https://drive.google.com/drive/folders/136nCYg_we2p_C9cQrgxK1yP4sKuw0ULx?usp=sharing), put the
+[Google Drive](https://drive.google.com/drive/folders/1Q183DMU2mTeFnef1_6tYvKXgqA6aoUlB?usp=sharing), put the
 `.nii.gz` files in one folder named `HNSCC` and point the code to its parent folder:
 
 ```bash
