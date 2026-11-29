@@ -1,4 +1,4 @@
-"""Training-time augmentation of a CT + mask patch [C, Z, Y, X] (augment=nnunet_ct of the published model).
+"""Training-time augmentation of a CT + mask patch [C, Z, Y, X] (augment=nnunet_ct of the released model).
 
 nnU-Net default probabilities: mirroring in y and x, in-plane rotation, isotropic scaling, brightness, contrast,
 gamma, Gaussian noise and blur, simulated low resolution. No elastic deformation and no z mirroring (head and neck

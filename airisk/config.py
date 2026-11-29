@@ -5,7 +5,7 @@ Data locations come from environment variables (defaults relative to the reposit
                    segmentations (<case>_pred.nii.gz), one subfolder per cohort, and the RADCURE tables
                    (scripts/build_radcure_tables.py); default <repo>/data/images
   AIRISK_OUTPUT    outputs (default <repo>/outputs)
-The model settings below are those of the published model.
+The model settings below are those of the released model.
 """
 import os
 from pathlib import Path
@@ -15,7 +15,7 @@ CROP_DATA = Path(os.environ.get("AIRISK_DATA", REPO / "data" / "images"))
 OUTPUT_DIR = Path(os.environ.get("AIRISK_OUTPUT", REPO / "outputs"))
 
 PLANS_JSON = REPO / "configs" / "nnunet_plans.json"  # encoder architecture (nnU-Net 3d_fullres plans)
-CHECKPOINT = REPO / "weights" / "ai_risk_network_epoch100.pth"  # published network
+CHECKPOINT = REPO / "weights" / "ai_risk_network_epoch100.pth"  # released network
 DEFAULT_OUTPUT_DIR = OUTPUT_DIR / "ai_risk_network"  # training output
 
 # Optional: CT scans stored upside down along z (columns cohort, patient_id, apply_z_flip_at_load); flipped at load.

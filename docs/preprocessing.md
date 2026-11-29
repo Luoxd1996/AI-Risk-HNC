@@ -49,12 +49,12 @@ python scripts/preprocess/crop_head_neck.py --localize-dir nifti/HNSCC --ct-dir 
 - `crop_bounds.csv` lists the range of every scan (voxel indices of the full CT) and whether a fallback was used.
 
 The code is that of the preprocessing of the paper (`airisk/hn_crop.py`: same TotalSegmentator classes, bounds,
-fallbacks and crop). Rerun on the data of the paper, it reproduced the published crops: the stored segmentations to
+fallbacks and crop). Rerun on the data of the paper, it reproduced the original crops: the stored segmentations to
 <= 8 voxels per scan (of about 10 to 18 million), the CT voxels exactly (RADCURE) or up to a few voxels of the air
-fill (MDACC); with TotalSegmentator 2.13 the z range differed from the published one by one slice in some
+fill (MDACC); with TotalSegmentator 2.13 the z range differed from the original one by one slice in some
 scans (vertebra boundaries).
 
-The published results and the tutorial use the processed data of the paper (see tutorial/README.md). In those data,
+The reported results and the tutorial use the processed data of the paper (see tutorial/README.md). In those data,
 the 27 MDACC scans whose range was widened to 60 slices were cut from the original CT (the segmentation is that of the
 air-filled CT).
 

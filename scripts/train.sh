@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Step 4: train the 3D Deep Cox network on RADCURE training (n = 2,600), select nothing on validation (the published
-# model is the final epoch, 100). Settings of the published model (logs/training/train_config.json); 7 GPUs, 12
+# Step 4: train the 3D Deep Cox network on RADCURE training (n = 2,600), select nothing on validation (the released
+# model is the final epoch, 100). Settings of the released model (logs/training/train_config.json); 7 GPUs, 12
 # scans per GPU.
 #   bash scripts/train.sh [NGPU] [GPU_IDS]       e.g. bash scripts/train.sh 7 0,1,2,3,4,5,6
 set -euo pipefail
