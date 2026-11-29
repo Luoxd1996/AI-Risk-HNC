@@ -92,7 +92,7 @@ slices), averaged per CT.
 | Cohort | Use | Access |
 |---|---|---|
 | RADCURE (Princess Margaret, n = 3,250) | training and internal validation | [TCIA RADCURE](https://doi.org/10.7937/J47W-NM11) |
-| MDACC (n = 205) | external validation; tutorial | [TCIA HNSCC](https://doi.org/10.7937/k9/tcia.2020.a8sh-7363) |
+| MDACC (n = 205) | external validation; tutorial | [TCIA HNSCC](https://doi.org/10.7937/k9/tcia.2020.a8sh-7363); processed data of the paper: [Google Drive](https://drive.google.com/drive/folders/136nCYg_we2p_C9cQrgxK1yP4sKuw0ULx?usp=sharing) |
 | RTOG 0522, RTOG 1016, NRG-HN002 | external validation | [NCTN/NCORP Data Archive](https://nctn-data-archive.nci.nih.gov/) (data use agreement; not distributed here) |
 
 ## Repository layout

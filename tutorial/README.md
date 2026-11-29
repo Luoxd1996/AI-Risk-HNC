@@ -12,8 +12,10 @@ The same steps, with figures and the outputs of a full run, are in the notebook
 ## 0. Data
 
 The processed MDACC data of the paper (head and neck crops `<case>.nii.gz` and segmentations `<case>_pred.nii.gz` of
-the 207 planning CTs listed in `data/mdacc/mdacc_scans.csv`; one CT per patient, one patient has three) are the input
-of this tutorial. Point the code to them:
+the 207 planning CTs listed in `data/mdacc/mdacc_scans.csv`; one CT per patient, one patient has three; 1.3 GB) are the
+input of this tutorial. Download them from
+[Google Drive](https://drive.google.com/drive/folders/136nCYg_we2p_C9cQrgxK1yP4sKuw0ULx?usp=sharing), put the
+`.nii.gz` files in one folder named `HNSCC` and point the code to its parent folder:
 
 ```bash
 export AIRISK_DATA=/path/to/images            # contains HNSCC/<case>.nii.gz and HNSCC/<case>_pred.nii.gz
