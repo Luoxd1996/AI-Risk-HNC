@@ -160,4 +160,5 @@ docs/          preprocessing
 
 ## License and contact
 
-Code: MIT License ([LICENSE](LICENSE)). Models: Hugging Face, luoxd96/AI-Risk-HNC (access on request). Questions: open an issue.
+Code: MIT License ([LICENSE](LICENSE)). Models ([luoxd96/AI-Risk-HNC](https://huggingface.co/luoxd96/AI-Risk-HNC) on
+Hugging Face, access on request): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Questions: open an issue.
