@@ -385,14 +385,16 @@ def _crop_volume_z(
 
 
 def run_totalsegmentator(ct_path: Path, out_dir: Path, *, device: str = "gpu", ts_binary: str = "TotalSegmentator",
-                         fast: bool = False, robust_crop: bool = True) -> None:
-    """TotalSegmentator roi_subset of the paper -> out_dir/<class>.nii.gz."""
+                         fast: bool = False, robust_crop: bool = True, quiet: bool = False) -> None:
+    """TotalSegmentator roi_subset of the paper -> out_dir/<class>.nii.gz (quiet: no console output only)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     cmd = [ts_binary, "-i", str(ct_path), "-o", str(out_dir), "--roi_subset", *ROI_CLASSES, "--device", device]
     if fast:
         cmd.append("--fast")
     if robust_crop:
         cmd.append("--robust_crop")
+    if quiet:
+        cmd.append("--quiet")
     subprocess.run(cmd, check=True)
 
 

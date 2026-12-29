@@ -1,10 +1,11 @@
 """Step 2: segment the primary tumor (GTVp, label 1) and lymph nodes (GTVn, label 2) with the pretrained nnU-Net v2
 model (3d_fullres, fold 0), nnU-Net defaults (tile step 0.5, Gaussian weighting, mirroring test-time augmentation).
 
-The model folder (nnUNetTrainer__nnUNetPlans__3d_fullres, with plans.json, dataset.json and fold_0/) is available
-from MSHub: https://github.com/Luoxd1996/MSHub
+The model folder (nnUNetTrainer__nnUNetPlans__3d_fullres, with plans.json, dataset.json and fold_0/) is in the
+Hugging Face model repository (access on request; also on MSHub, https://github.com/Luoxd1996/MSHub):
+hf download luoxd96/AI-Risk-HNC --include "segmentation/*" --local-dir models
 
-python scripts/segment_nnunet.py --model <MSHub>/Dataset011_HaN/nnUNetTrainer__nnUNetPlans__3d_fullres \
+python scripts/segment_nnunet.py --model models/segmentation/nnUNetTrainer__nnUNetPlans__3d_fullres \
     --input airfill/HNSCC --output seg_full/HNSCC [--checkpoint checkpoint_final.pth] [--device cuda]
 -> <case>_pred.nii.gz for every <case>.nii.gz, next to the CT by default.
 Run it on the full CT (after scripts/preprocess/body_airfill.py), before the head and neck crop

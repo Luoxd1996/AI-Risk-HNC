@@ -8,6 +8,7 @@ nnunetv2==2.7.0
 TotalSegmentator>=2.4
 nibabel>=5.2
 dynamic_network_architectures==0.4.3
+huggingface_hub>=0.20
 lifelines>=0.29
 scikit-survival>=0.23
 matplotlib>=3.8

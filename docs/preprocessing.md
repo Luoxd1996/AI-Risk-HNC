@@ -24,11 +24,13 @@ and other objects), voxels inside keep their values (float32 output). RADCURE wa
 ## 2. Segmentation of the full CT (GTVp, GTVn)
 
 ```bash
-python scripts/segment_nnunet.py --model <MSHub>/Dataset011_HaN/nnUNetTrainer__nnUNetPlans__3d_fullres \
+python scripts/segment_nnunet.py --model models/segmentation/nnUNetTrainer__nnUNetPlans__3d_fullres \
     --input airfill/HNSCC --output seg_full/HNSCC
 ```
 
-Pretrained nnU-Net v2 model (MSHub, https://github.com/Luoxd1996/MSHub), 3d_fullres fold 0, `checkpoint_final.pth`,
+Pretrained nnU-Net v2 model (Hugging Face, https://huggingface.co/luoxd96/AI-Risk-HNC, access on request:
+`hf download luoxd96/AI-Risk-HNC --include "segmentation/*" --local-dir models`; also MSHub,
+https://github.com/Luoxd1996/MSHub), 3d_fullres fold 0, `checkpoint_final.pth`,
 nnU-Net defaults (tile step 0.5, Gaussian weighting, mirroring); labels 1 = GTVp, 2 = GTVn. For RADCURE the input is
 the original CT.
 

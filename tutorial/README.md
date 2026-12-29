@@ -14,7 +14,8 @@ The same steps, with figures and the outputs of a full run, are in the notebook
 The processed MDACC data of the paper (head and neck crops `<case>.nii.gz` and segmentations `<case>_pred.nii.gz` of
 the 207 planning CTs listed in `data/mdacc/mdacc_scans.csv`; one CT per patient, one patient has three; 1.3 GB) are the
 input of this tutorial. Download them from
-[Google Drive](https://drive.google.com/drive/folders/1Q183DMU2mTeFnef1_6tYvKXgqA6aoUlB?usp=sharing), put the
+[Google Drive](https://drive.google.com/drive/folders/1Q183DMU2mTeFnef1_6tYvKXgqA6aoUlB?usp=sharing) or Hugging Face
+(`hf download luoxd96/AI-Risk-HNC-MDACC --repo-type dataset --local-dir mdacc`, folder `mdacc/processed/HNSCC`), put the
 `.nii.gz` files in one folder named `HNSCC` and point the code to its parent folder:
 
 ```bash
@@ -29,11 +30,12 @@ the start of radiotherapy), derived from `HNSCC-MDA-Data_update_20240514.xlsx` o
 Download the TCIA HNSCC collection (https://doi.org/10.7937/k9/tcia.2020.a8sh-7363), convert the planning CTs to
 NIfTI (`nifti/HNSCC/<case>.nii.gz`, names as in `data/mdacc/mdacc_scans.csv`) and run the three steps of
 [../docs/preprocessing.md](../docs/preprocessing.md) (air outside the body, nnU-Net segmentation of the full CT from
-MSHub, head and neck crop):
+Hugging Face, head and neck crop):
 
 ```bash
 python scripts/preprocess/body_airfill.py -i nifti/HNSCC -o work/airfill/HNSCC
-python scripts/segment_nnunet.py --model /path/to/Dataset011_HaN/nnUNetTrainer__nnUNetPlans__3d_fullres \
+hf download luoxd96/AI-Risk-HNC --include "segmentation/*" --local-dir models   # access on request (README)
+python scripts/segment_nnunet.py --model models/segmentation/nnUNetTrainer__nnUNetPlans__3d_fullres \
     --input work/airfill/HNSCC --output work/seg_full/HNSCC
 python scripts/preprocess/crop_head_neck.py --localize-dir nifti/HNSCC --ct-dir work/airfill/HNSCC \
     --pred-dir work/seg_full/HNSCC --work-dir work/ts/HNSCC --out $AIRISK_DATA/HNSCC
