@@ -1,8 +1,9 @@
 # AI-Risk: deep learning prognostication from pretreatment CT in head and neck squamous cell carcinoma
 
 AI-Risk is a fully automated prognostic score for progression-free survival (PFS) computed from the pretreatment
-radiotherapy planning CT. This repository contains the code, the trained model, the training logs and a tutorial that
-reproduces the external validation in the public MDACC cohort.
+radiotherapy planning CT. This repository contains the code, the training logs, a tutorial that reproduces the external
+validation in the public MDACC cohort and a Hugging Face example. The trained models (GTVp/GTVn segmentation and
+AI-Risk) are on Hugging Face, [luoxd96/AI-Risk-HNC](https://huggingface.co/luoxd96/AI-Risk-HNC) (access on request).
 
 ## Pipeline
 
@@ -87,8 +88,8 @@ python examples/huggingface_example.py mdacc     # MDACC validation of the paper
 
 ## Step by step with the scripts
 
-The same pipeline as separate steps (the segmentation model folder from Hugging Face:
-`hf download luoxd96/AI-Risk-HNC --include "segmentation/*" --local-dir models`):
+The same pipeline as separate steps, with the two models downloaded from Hugging Face into `models/` (access on
+request; not in git): `hf download luoxd96/AI-Risk-HNC --local-dir models`
 
 ```bash
 python scripts/preprocess/body_airfill.py -i my_cts/ -o work/airfill/                   # full CTs (NIfTI, HU)
@@ -120,7 +121,7 @@ bash scripts/train.sh 7 0,1,2,3,4,5,6
 
 The training/validation split of RADCURE (2,600/650, stratified by PFS event, seed 42) is in
 `data/radcure/radcure_split.csv`. The released model is the checkpoint at epoch 100
-(`weights/ai_risk_network_epoch100.pth`); its training log is in `logs/training/`.
+(Hugging Face, `models/ai_risk_network/ai_risk_network_epoch100.pth` after the download above); its training log is in `logs/training/`.
 
 Network scores of RADCURE were computed as in the validation during training, from one central 48 x 256 x 256 patch
 per CT; the standardization of AI-Risk uses the training scores and the cutoff the validation scores
@@ -149,7 +150,7 @@ airisk/        package: RADCURE PFS table, preprocessing, augmentation, model, C
                Hugging Face pipeline (hub.py) and command line (cli.py)
 configs/       nnU-Net plans of the encoder, training configuration, locked AI-Risk model
 scripts/       segmentation, manifest, training and prediction entry points
-weights/       trained network (epoch 100)
+models/        the two models from Hugging Face (downloaded, not in git)
 logs/          training log, training history and curves; nnU-Net segmentation training progress
 data/          RADCURE split; MDACC scan list and PFS for the tutorial
 tutorial/      MDACC walk-through
@@ -159,4 +160,4 @@ docs/          preprocessing
 
 ## License and contact
 
-Code and model weights: MIT License ([LICENSE](LICENSE)). Questions: open an issue.
+Code: MIT License ([LICENSE](LICENSE)). Models: Hugging Face, luoxd96/AI-Risk-HNC (access on request). Questions: open an issue.

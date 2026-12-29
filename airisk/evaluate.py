@@ -53,6 +53,9 @@ def main() -> None:
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
 
+    if not a.checkpoint.exists():
+        raise SystemExit(f"{a.checkpoint} not found: the network is on Hugging Face (access on request): "
+                         "hf download luoxd96/AI-Risk-HNC --local-dir models")
     model = load_model(a.checkpoint, a.plans, torch.device(a.device))
     name = a.cohort or "all"
     print(f"Evaluating cohort: {name} ({'central patch' if a.center_crop else 'z sliding, xy center'})...", flush=True)

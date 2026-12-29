@@ -4,3 +4,5 @@ outputs/
 manifests/*.csv
 *.nii.gz
 .DS_Store
+models/
+*.pth

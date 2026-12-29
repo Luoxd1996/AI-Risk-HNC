@@ -9,7 +9,14 @@ HR, high v low risk, 2.80 (95% CI, 1.82 to 4.31).
 The same steps, with figures and the outputs of a full run, are in the notebook
 [mdacc_tutorial.ipynb](mdacc_tutorial.ipynb).
 
-## 0. Data
+## 0. Models and data
+
+The two models are on Hugging Face (access on request: request it on
+https://huggingface.co/luoxd96/AI-Risk-HNC, then `hf auth login`). From the repository root:
+
+```bash
+hf download luoxd96/AI-Risk-HNC --local-dir models
+```
 
 The processed MDACC data of the paper (head and neck crops `<case>.nii.gz` and segmentations `<case>_pred.nii.gz` of
 the 207 planning CTs listed in `data/mdacc/mdacc_scans.csv`; one CT per patient, one patient has three; 1.3 GB) are the
@@ -34,7 +41,6 @@ Hugging Face, head and neck crop):
 
 ```bash
 python scripts/preprocess/body_airfill.py -i nifti/HNSCC -o work/airfill/HNSCC
-hf download luoxd96/AI-Risk-HNC --include "segmentation/*" --local-dir models   # access on request (README)
 python scripts/segment_nnunet.py --model models/segmentation/nnUNetTrainer__nnUNetPlans__3d_fullres \
     --input work/airfill/HNSCC --output work/seg_full/HNSCC
 python scripts/preprocess/crop_head_neck.py --localize-dir nifti/HNSCC --ct-dir work/airfill/HNSCC \

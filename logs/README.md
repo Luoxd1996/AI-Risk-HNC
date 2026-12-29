@@ -4,7 +4,7 @@
 
 | File | Content |
 |---|---|
-| `train.log` | full log of the run that produced `weights/ai_risk_network_epoch100.pth` |
+| `train.log` | full log of the run that produced the released network (`ai_risk_network/ai_risk_network_epoch100.pth` on Hugging Face, luoxd96/AI-Risk-HNC) |
 | `train_history.csv` | per epoch: training loss; validation C-index (all patients, and HPV-positive OPC subsets) |
 | `train_config.json` | configuration of the run, as written (paths made relative) |
 | `training_curves.png` | training loss and validation C-index by epoch |

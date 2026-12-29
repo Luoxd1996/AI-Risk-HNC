@@ -15,7 +15,8 @@ CROP_DATA = Path(os.environ.get("AIRISK_DATA", REPO / "data" / "images"))
 OUTPUT_DIR = Path(os.environ.get("AIRISK_OUTPUT", REPO / "outputs"))
 
 PLANS_JSON = REPO / "configs" / "nnunet_plans.json"  # encoder architecture (nnU-Net 3d_fullres plans)
-CHECKPOINT = REPO / "weights" / "ai_risk_network_epoch100.pth"  # released network
+CHECKPOINT = REPO / "models" / "ai_risk_network" / "ai_risk_network_epoch100.pth"  # released network, from Hugging Face:
+# hf download luoxd96/AI-Risk-HNC --local-dir models   (access on request; airisk.hub downloads it automatically)
 DEFAULT_OUTPUT_DIR = OUTPUT_DIR / "ai_risk_network"  # training output
 
 # Optional: CT scans stored upside down along z (columns cohort, patient_id, apply_z_flip_at_load); flipped at load.
